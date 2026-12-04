@@ -1,0 +1,32 @@
+# master only receives code through a pull request from develop.
+name: master guard
+
+on:
+  pull_request:
+    branches: [master]
+  push:
+    branches: [master]
+
+jobs:
+  guard:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Pull requests into master must come from develop
+        if: github.event_name == 'pull_request'
+        run: |
+          if [ "${{ github.head_ref }}" != "develop" ]; then
+            echo "::error::Pull requests into master must come from 'develop' (this one is from '${{ github.head_ref }}')."
+            exit 1
+          fi
+          echo "OK: develop -> master"
+      - name: Pushes to master must be pull request merges
+        if: github.event_name == 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          prs=$(gh api "repos/${{ github.repository }}/commits/${{ github.sha }}/pulls" --jq '[.[] | select(.base.ref=="master" and .head.ref=="develop")] | length')
+          if [ "$prs" = "0" ]; then
+            echo "::error::Commit ${{ github.sha }} reached master without a pull request from develop."
+            exit 1
+          fi
+          echo "OK: merged from develop via pull request"
