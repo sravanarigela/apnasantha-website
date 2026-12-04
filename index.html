@@ -1,0 +1,1061 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ManaSantha</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="ManaSantha (మన సంత, “our market”) connects farmers directly with households, shops, hotels and retailers. Farmers set their own price; buyers get fresh produce at farm prices. Launching in Nizamabad, Telangana.">
+<meta property="og:title" content="ManaSantha: from our farmers to our homes">
+<meta property="og:description" content="A direct farm-to-buyer marketplace for Telangana. No commission agents. Pay the farmer directly.">
+<meta property="og:image" content="assets/img/paddy-sunrise.jpg">
+<meta name="theme-color" content="#024B16">
+<link rel="icon" type="image/png" href="assets/img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600;700&family=Noto+Sans+Telugu:wght@500;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* Layout concept: a village market (santha) in print. Left-set editorial type, a mandi rate board as the
+   signature object, and long horizontal "furrows" (hairlines) that run section to section like field rows. */
+:root {
+  --paper: #F6F8F4;      /* app background: off-white with a field-green bias */
+  --sheet: #FFFFFF;
+  --ink: #13201A;
+  --ink-soft: #46574D;
+  --ink-faint: #7C8C82;
+  --line: #DCE4DC;
+  --field: #024B16;      /* "Mana" green */
+  --field-deep: #01310E;
+  --leaf: #3D8B2F;
+  --saffron: #EB5B01;    /* "Santha" orange */
+  --turmeric: #F2A516;
+  --saffron-ink: #B84500;
+  --on-field: #F1F6EF;
+  --board: #0F2A18;      /* rate board ground stays dark in both themes */
+  --board-ink: #EAF2E6;
+  --board-dim: #9DB4A3;
+
+  --display: "Bricolage Grotesque", "Noto Sans Telugu", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  --body: "Instrument Sans", "Noto Sans Telugu", "Inter", "Segoe UI", system-ui, sans-serif;
+  --telugu: "Noto Sans Telugu", "Kohinoor Telugu", "Telugu Sangam MN", "Nirmala UI", sans-serif;
+  --mono: "JetBrains Mono", "Noto Sans Telugu", ui-monospace, "SF Mono", Menlo, monospace;
+
+  --step--1: clamp(0.82rem, 0.8rem + 0.1vw, 0.88rem);
+  --step-0: clamp(1rem, 0.96rem + 0.2vw, 1.08rem);
+  --step-1: clamp(1.2rem, 1.1rem + 0.45vw, 1.45rem);
+  --step-2: clamp(1.55rem, 1.3rem + 1vw, 2.15rem);
+  --step-3: clamp(2.1rem, 1.6rem + 2.2vw, 3.4rem);
+  --step-4: clamp(2.7rem, 1.8rem + 4.2vw, 5.6rem);
+
+  --wrap: 1180px;
+  --radius: 18px;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #0C1510; --sheet: #121F18; --ink: #E7EFE8; --ink-soft: #B3C2B7; --ink-faint: #7F9286;
+    --line: #22342A; --field: #7FC48A; --field-deep: #0A2413; --leaf: #8BCB6E; --saffron: #FF7A2E;
+    --turmeric: #F7B733; --saffron-ink: #FF9A5C; --on-field: #F1F6EF; --board: #0A1C11; --board-ink: #EAF2E6; --board-dim: #8FA897;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #0C1510; --sheet: #121F18; --ink: #E7EFE8; --ink-soft: #B3C2B7; --ink-faint: #7F9286;
+  --line: #22342A; --field: #7FC48A; --field-deep: #0A2413; --leaf: #8BCB6E; --saffron: #FF7A2E;
+  --turmeric: #F7B733; --saffron-ink: #FF9A5C; --on-field: #F1F6EF; --board: #0A1C11; --board-ink: #EAF2E6; --board-dim: #8FA897;
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--body); font-size: var(--step-0); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+img { max-width: 100%; display: block; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--saffron); outline-offset: 3px; border-radius: 6px; }
+h1, h2, h3 { font-family: var(--display); line-height: 1.05; letter-spacing: -0.02em; text-wrap: balance; margin: 0; }
+p { margin: 0; text-wrap: pretty; }
+.te { font-family: var(--telugu); letter-spacing: 0; }
+
+.wrap { max-width: var(--wrap); margin-inline: auto; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
+.section { padding-block: clamp(72px, 9vw, 128px); }
+.eyebrow { font-family: var(--mono); font-size: 0.74rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--saffron-ink); display: inline-flex; align-items: center; gap: 10px; }
+.eyebrow::before { content: ""; width: 22px; height: 2px; background: currentColor; border-radius: 2px; }
+.lede { font-size: var(--step-1); color: var(--ink-soft); line-height: 1.5; max-width: 38ch; }
+.section-head { display: grid; gap: 18px; max-width: 760px; margin-bottom: clamp(36px, 5vw, 60px); }
+.section-head h2 { font-size: var(--step-3); }
+.section-head p { color: var(--ink-soft); font-size: var(--step-1); line-height: 1.5; max-width: 52ch; }
+
+/* Buttons */
+.btn { display: inline-flex; align-items: center; gap: 10px; font: 600 0.98rem/1 var(--body); text-decoration: none; padding: 15px 22px; border-radius: 999px; border: 1.5px solid transparent; cursor: pointer; transition: transform .2s ease, background .2s ease, border-color .2s ease; }
+.btn:hover { transform: translateY(-1px); }
+.btn-primary { background: var(--saffron); color: #fff; }
+.btn-primary:hover { background: var(--saffron-ink); }
+.btn-ghost { border-color: var(--line); color: var(--ink); background: var(--sheet); }
+.btn-ghost:hover { border-color: var(--ink-faint); }
+.btn svg { width: 18px; height: 18px; }
+
+/* Header */
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 60; background: var(--paper); }
+.site-header { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 50; background: color-mix(in srgb, var(--paper) 86%, transparent); backdrop-filter: saturate(1.4) blur(14px); -webkit-backdrop-filter: saturate(1.4) blur(14px); border-bottom: 1px solid var(--line); }
+.nav { display: flex; align-items: center; justify-content: space-between; gap: 20px; height: 72px; }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.brand img { width: 38px; height: auto; }
+.brand-word { font-family: var(--display); font-weight: 800; font-size: 1.35rem; letter-spacing: -0.02em; }
+.brand-word .m { color: var(--field); } .brand-word .s { color: var(--saffron); }
+.nav-links { display: flex; gap: 28px; list-style: none; margin: 0; padding: 0; font-size: 0.95rem; font-weight: 500; color: var(--ink-soft); }
+.nav-links a { text-decoration: none; transition: color .2s; }
+.nav-links a:hover { color: var(--ink); }
+.nav-cta { display: flex; align-items: center; gap: 10px; }
+.nav-cta .btn { padding: 11px 18px; font-size: 0.92rem; }
+.menu-btn { display: none; background: none; border: 1.5px solid var(--line); border-radius: 12px; width: 44px; height: 44px; color: var(--ink); cursor: pointer; }
+.mobile-menu { border-top: 1px solid var(--line); padding-block: 12px 20px; }
+.mobile-menu a { display: block; padding: 12px 0; text-decoration: none; font-weight: 600; border-bottom: 1px solid var(--line); }
+@media (max-width: 900px) { .nav-links { display: none; } .menu-btn { display: inline-grid; place-items: center; } }
+@media (max-width: 1100px) { .nav-join { display: none; } }
+@media (max-width: 480px) { .brand-word { display: none; } .nav { gap: 10px; } }
+
+/* Hero */
+.hero { padding-block: clamp(40px, 6vw, 84px) clamp(56px, 7vw, 96px); position: relative; overflow: hidden; }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr); gap: clamp(32px, 5vw, 72px); align-items: center; }
+.hero-copy { display: grid; gap: 26px; min-width: 0; }
+.name-meaning { display: inline-flex; align-items: baseline; gap: 12px; flex-wrap: wrap; font-size: 0.95rem; color: var(--ink-soft); }
+.name-meaning .name-big { font-family: var(--display); font-size: 1.5rem; font-weight: 800; color: var(--field); letter-spacing: -0.01em; }
+.name-meaning .gloss { font-family: var(--mono); font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; }
+.hero h1 { font-size: var(--step-4); font-weight: 800; letter-spacing: -0.035em; line-height: 0.98; }
+.hero h1 .accent { color: var(--saffron); }
+.hero h1 .line { display: block; }
+.hero .lede { max-width: 44ch; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.hero-note { display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 0.9rem; color: var(--ink-soft); }
+.hero-note span { display: inline-flex; align-items: center; gap: 8px; }
+.hero-note svg { width: 16px; height: 16px; color: var(--leaf); flex: none; }
+
+.hero-visual { position: relative; min-width: 0; }
+.hero-photo { border-radius: 28px; overflow: hidden; aspect-ratio: 4 / 5; max-width: 100%; box-shadow: 0 40px 80px -40px rgba(2, 49, 14, 0.55); }
+.hero-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; }
+.hero-photo::after { content: ""; position: absolute; inset: 0; border-radius: 28px; background: linear-gradient(180deg, transparent 45%, rgba(1, 49, 14, 0.55)); pointer-events: none; }
+.photo-caption { position: absolute; left: 22px; bottom: 20px; z-index: 2; color: #fff; font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.92; }
+
+/* Listing card floating on the hero photo */
+.listing { position: absolute; z-index: 3; left: -36px; top: 9%; width: min(300px, 78%); background: var(--sheet); color: var(--ink); border-radius: 20px; padding: 16px; box-shadow: 0 24px 50px -20px rgba(1, 30, 9, 0.45); border: 1px solid var(--line); display: grid; gap: 12px; animation: rise .9s .2s cubic-bezier(.2,.8,.2,1) both; }
+.listing-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.pill { display: inline-flex; align-items: center; gap: 6px; font-size: 0.72rem; font-weight: 700; padding: 5px 10px; border-radius: 999px; }
+.pill-today { background: color-mix(in srgb, var(--leaf) 16%, transparent); color: var(--leaf); }
+.pill-bulk { background: color-mix(in srgb, var(--saffron) 14%, transparent); color: var(--saffron-ink); }
+.listing h3 { font-size: 1.2rem; letter-spacing: -0.01em; }
+.listing .price { font-family: var(--mono); font-weight: 700; font-size: 1.5rem; font-variant-numeric: tabular-nums; }
+.listing .price small { font-size: 0.8rem; color: var(--ink-faint); font-weight: 500; }
+.tiers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.tier { background: var(--paper); border-radius: 10px; padding: 7px 8px; font-size: 0.72rem; color: var(--ink-soft); line-height: 1.3; }
+.tier b { display: block; font-family: var(--mono); color: var(--ink); font-size: 0.86rem; font-variant-numeric: tabular-nums; }
+.farmer-row { display: flex; align-items: center; gap: 10px; border-top: 1px solid var(--line); padding-top: 12px; font-size: 0.84rem; }
+.avatar { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--field); color: var(--on-field); font-weight: 700; font-size: 0.85rem; flex: none; }
+:root[data-theme="dark"] .avatar { color: #0C1510; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .avatar { color: #0C1510; } }
+.farmer-row .verified { color: var(--leaf); font-weight: 600; display: inline-flex; align-items: center; gap: 4px; }
+.farmer-row svg { width: 14px; height: 14px; }
+
+.order-chip { position: absolute; z-index: 3; right: -18px; bottom: 16%; background: var(--board); color: var(--board-ink); border-radius: 16px; padding: 12px 16px; display: flex; gap: 12px; align-items: center; box-shadow: 0 20px 40px -18px rgba(0,0,0,.5); animation: rise .9s .45s cubic-bezier(.2,.8,.2,1) both; }
+.order-chip .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--turmeric); box-shadow: 0 0 0 5px color-mix(in srgb, var(--turmeric) 25%, transparent); flex: none; }
+.order-chip b { display: block; font-size: 0.9rem; }
+.order-chip span { font-size: 0.76rem; color: var(--board-dim); }
+@keyframes rise { from { transform: translateY(16px); } to { transform: none; } }
+
+@media (max-width: 900px) {
+  .hero-grid { grid-template-columns: 1fr; }
+  .hero-visual { max-width: 520px; margin-inline: auto; width: 100%; }
+  .listing { left: 12px; }
+  .order-chip { right: 12px; }
+}
+@media (max-width: 560px) {
+  .hero-photo { aspect-ratio: 3 / 4; }
+  .order-chip { left: 12px; bottom: 52px; }
+}
+
+/* Proof strip */
+.proof { border-block: 1px solid var(--line); background: var(--sheet); }
+.proof-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.proof-item { padding: 26px 24px; display: grid; gap: 4px; border-left: 1px solid var(--line); }
+.proof-item:first-child { border-left: 0; padding-left: 0; }
+.proof-item strong { font-family: var(--display); font-size: var(--step-2); line-height: 1.1; letter-spacing: -0.02em; color: var(--field); }
+.proof-item span { color: var(--ink-soft); font-size: 0.92rem; line-height: 1.45; }
+@media (max-width: 860px) { .proof-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .proof-item:nth-child(3) { border-left: 0; padding-left: 0; } .proof-item:nth-child(-n+2) { border-bottom: 1px solid var(--line); } }
+@media (max-width: 440px) { .proof-grid { grid-template-columns: 1fr; } .proof-item { border-left: 0; padding-left: 0; border-bottom: 1px solid var(--line); } .proof-item:last-child { border-bottom: 0; } }
+
+/* What it is: the gap */
+.gap-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 80px); align-items: start; }
+.chain { display: grid; gap: 14px; }
+.chain-row { background: var(--sheet); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 24px; display: grid; gap: 14px; }
+.chain-row h3 { font-size: 1.05rem; font-family: var(--body); font-weight: 700; letter-spacing: 0; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.chain-row h3 em { font-style: normal; font-family: var(--mono); font-size: 0.74rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-faint); font-weight: 700; align-self: center; }
+.hops { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.hop { font-size: 0.86rem; font-weight: 600; padding: 7px 12px; border-radius: 999px; background: var(--paper); border: 1px solid var(--line); color: var(--ink-soft); }
+.hop.end { background: var(--field); border-color: var(--field); color: var(--on-field); }
+:root[data-theme="dark"] .hop.end { color: #0C1510; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .hop.end { color: #0C1510; } }
+.hop-arrow { color: var(--ink-faint); font-size: 0.9rem; }
+.chain-row.ours { border-color: color-mix(in srgb, var(--saffron) 45%, var(--line)); box-shadow: 0 18px 40px -28px color-mix(in srgb, var(--saffron) 70%, transparent); }
+.chain-row.ours h3 em { color: var(--saffron-ink); }
+.gap-copy { display: grid; gap: 22px; }
+.gap-copy p { color: var(--ink-soft); font-size: 1.06rem; max-width: 52ch; }
+.gap-copy .pull { font-family: var(--display); font-size: var(--step-2); line-height: 1.2; color: var(--ink); letter-spacing: -0.015em; font-weight: 700; max-width: 22ch; }
+@media (max-width: 860px) { .gap-grid { grid-template-columns: 1fr; } }
+
+/* Audience split */
+.split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+.side { border-radius: 26px; overflow: hidden; display: grid; grid-template-rows: auto 1fr; background: var(--sheet); border: 1px solid var(--line); }
+.side-photo { aspect-ratio: 16 / 9; overflow: hidden; position: relative; max-width: 100%; }
+.side-photo img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s ease; }
+.side:hover .side-photo img { transform: scale(1.03); }
+.side-tag { position: absolute; left: 18px; top: 18px; background: rgba(255,255,255,0.94); color: #13201A; font-weight: 700; font-size: 0.82rem; padding: 7px 13px; border-radius: 999px; }
+.side-body { padding: clamp(24px, 3vw, 36px); display: grid; gap: 18px; align-content: start; }
+.side-body h3 { font-size: var(--step-2); }
+.side-body h3 .te { display: block; font-size: 1rem; font-weight: 700; color: var(--field); margin-top: 8px; letter-spacing: 0; line-height: 1.6; }
+.ticks { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.ticks li { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 12px; color: var(--ink-soft); line-height: 1.5; }
+.ticks li b { color: var(--ink); font-weight: 600; }
+.ticks svg { width: 20px; height: 20px; color: var(--leaf); margin-top: 2px; }
+.side.farmer .ticks svg { color: var(--saffron); }
+.who { display: flex; flex-wrap: wrap; gap: 8px; }
+.who span { font-size: 0.82rem; font-weight: 600; padding: 6px 12px; border-radius: 999px; background: var(--paper); border: 1px solid var(--line); color: var(--ink-soft); }
+@media (max-width: 860px) { .split { grid-template-columns: 1fr; } }
+
+/* How it works */
+.how { background: var(--field-deep); color: var(--on-field); }
+.how .eyebrow { color: var(--turmeric); }
+.how .section-head p { color: color-mix(in srgb, var(--on-field) 72%, transparent); }
+.tracks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(28px, 4vw, 56px); }
+.track h3 { font-size: var(--step-1); font-family: var(--body); font-weight: 700; letter-spacing: 0; margin-bottom: 20px; display: flex; align-items: center; gap: 12px; }
+.track h3 .badge { font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; padding: 5px 10px; border-radius: 999px; background: rgba(255,255,255,0.1); color: var(--turmeric); }
+.steps { list-style: none; margin: 0; padding: 0; counter-reset: step; display: grid; }
+.steps li { counter-increment: step; display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 16px; padding-block: 18px; border-top: 1px solid rgba(255,255,255,0.12); }
+.steps li::before { content: counter(step, decimal-leading-zero); font-family: var(--mono); font-weight: 700; font-size: 0.95rem; color: var(--turmeric); padding-top: 2px; }
+.steps b { display: block; font-size: 1.08rem; margin-bottom: 4px; }
+.steps p { color: color-mix(in srgb, var(--on-field) 70%, transparent); font-size: 0.98rem; }
+@media (max-width: 860px) { .tracks { grid-template-columns: 1fr; } }
+
+/* Order status rail */
+.rail-wrap { margin-top: clamp(40px, 6vw, 72px); padding: 26px clamp(18px, 3vw, 32px); border-radius: 22px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); }
+.rail-wrap > p { font-size: 0.92rem; color: color-mix(in srgb, var(--on-field) 70%, transparent); margin-bottom: 20px; }
+.rail { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0; list-style: none; margin: 0; padding: 0; position: relative; }
+.rail li { display: grid; gap: 10px; justify-items: start; position: relative; padding-right: 10px; min-width: 0; }
+.rail li::before { content: ""; position: absolute; top: 7px; left: 16px; right: 0; height: 2px; background: rgba(255,255,255,0.18); }
+.rail li:last-child::before { display: none; }
+.rail .node { width: 16px; height: 16px; border-radius: 50%; background: var(--turmeric); box-shadow: 0 0 0 4px rgba(242,165,22,0.2); position: relative; z-index: 1; }
+.rail li:last-child .node { background: #7FD18B; box-shadow: 0 0 0 4px rgba(127,209,139,0.22); }
+.rail b { font-size: 0.95rem; }
+.rail span { font-size: 0.8rem; color: color-mix(in srgb, var(--on-field) 62%, transparent); line-height: 1.4; }
+@media (max-width: 760px) {
+  .rail { grid-template-columns: 1fr; gap: 18px; }
+  .rail li { grid-template-columns: 16px minmax(0, 1fr); column-gap: 14px; row-gap: 2px; }
+  .rail li::before { top: 18px; left: 7px; right: auto; bottom: -18px; width: 2px; height: auto; }
+  .rail .node { grid-row: span 2; margin-top: 3px; }
+}
+
+/* Rate board */
+.board-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); gap: clamp(28px, 5vw, 72px); align-items: center; }
+.board { background: var(--board); color: var(--board-ink); border-radius: 24px; padding: clamp(20px, 3vw, 32px); box-shadow: 0 40px 80px -50px rgba(1, 30, 9, 0.8); position: relative; overflow: hidden; }
+.board::before { content: ""; position: absolute; inset: 0; background-image: repeating-linear-gradient(0deg, rgba(255,255,255,0.025) 0 1px, transparent 1px 44px); pointer-events: none; }
+.board-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; position: relative; }
+.board-head h3 { font-family: var(--mono); font-size: 0.82rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--turmeric); }
+.board-head span { font-family: var(--mono); font-size: 0.74rem; color: var(--board-dim); }
+.board-table-wrap { overflow-x: auto; position: relative; }
+.board table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; min-width: 400px; }
+.board th { text-align: left; font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--board-dim); font-weight: 500; padding: 10px 8px; border-bottom: 1px solid rgba(255,255,255,0.12); }
+.board td { padding: 14px 8px; border-bottom: 1px dashed rgba(255,255,255,0.1); vertical-align: middle; }
+.board tr:last-child td { border-bottom: 0; }
+.board .crop { font-weight: 600; }
+.board .crop .te { display: block; font-size: 0.8rem; color: var(--board-dim); font-weight: 500; }
+.board .rate { font-family: var(--mono); font-weight: 700; font-size: 1.05rem; text-align: right; white-space: nowrap; }
+.board .rate small { color: var(--board-dim); font-weight: 500; font-size: 0.72rem; }
+.board .from { font-size: 0.85rem; color: var(--board-dim); }
+.board .when { font-size: 0.74rem; font-weight: 700; padding: 4px 9px; border-radius: 999px; white-space: nowrap; }
+.when.today { background: rgba(127,209,139,0.16); color: #8EDB98; }
+.when.tmrw { background: rgba(120,180,255,0.14); color: #9CC6FF; }
+.when.soon { background: rgba(242,165,22,0.16); color: #F7C35A; }
+.board-foot { margin-top: 14px; font-size: 0.76rem; color: var(--board-dim); position: relative; }
+.feature-list { display: grid; gap: 26px; }
+.feature { display: grid; grid-template-columns: 46px minmax(0, 1fr); gap: 16px; }
+.feature .ico { width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; background: color-mix(in srgb, var(--saffron) 12%, var(--sheet)); color: var(--saffron-ink); border: 1px solid color-mix(in srgb, var(--saffron) 22%, var(--line)); }
+.feature .ico svg { width: 22px; height: 22px; }
+.feature h3 { font-family: var(--body); font-size: 1.1rem; font-weight: 700; letter-spacing: 0; margin-bottom: 4px; }
+.feature p { color: var(--ink-soft); font-size: 0.98rem; }
+@media (max-width: 900px) { .board-grid { grid-template-columns: 1fr; } }
+
+/* Categories */
+.cats { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 14px; }
+.cat { position: relative; border-radius: 18px; overflow: hidden; aspect-ratio: 1; max-width: 100%; background: var(--line); }
+.cat img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
+.cat:hover img { transform: scale(1.06); }
+.cat::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 40%, rgba(5, 20, 10, 0.78)); }
+.cat figcaption { position: absolute; left: 12px; right: 12px; bottom: 10px; z-index: 1; color: #fff; line-height: 1.25; }
+.cat { margin: 0; }
+.cat figcaption { font-size: 0.92rem; font-weight: 700; }
+@media (max-width: 960px) { .cats { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .cats { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; } .cat figcaption { font-size: 0.78rem; } }
+
+/* Waste exchange */
+.exchange { background: var(--sheet); border-block: 1px solid var(--line); }
+.ex-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 72px); align-items: center; }
+.ex-tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.ex-tile { border-radius: 18px; overflow: hidden; position: relative; aspect-ratio: 4 / 3; max-width: 100%; }
+.ex-tile:nth-child(2) { transform: translateY(26px); }
+.ex-tile:nth-child(4) { transform: translateY(26px); }
+.ex-tile img { width: 100%; height: 100%; object-fit: cover; }
+.ex-tile span { position: absolute; left: 10px; bottom: 10px; background: rgba(255,255,255,0.94); color: #13201A; font-size: 0.78rem; font-weight: 700; padding: 5px 10px; border-radius: 999px; }
+.ex-copy { display: grid; gap: 22px; }
+.ex-copy h2 { font-size: var(--step-3); }
+.ex-copy > p { color: var(--ink-soft); font-size: var(--step-1); line-height: 1.5; }
+.ex-rules { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.ex-rule { padding: 16px 18px; border-radius: 16px; background: var(--paper); border: 1px solid var(--line); font-size: 0.92rem; color: var(--ink-soft); }
+.ex-rule b { display: block; color: var(--ink); margin-bottom: 4px; font-size: 0.98rem; }
+.ex-rule.no b { color: var(--saffron-ink); }
+@media (max-width: 860px) { .ex-grid { grid-template-columns: 1fr; } .ex-tiles { order: 2; padding-bottom: 26px; } }
+@media (max-width: 440px) { .ex-rules { grid-template-columns: 1fr; } }
+
+/* Language */
+.lang-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 72px); align-items: center; }
+.lang-demo { background: var(--sheet); border: 1px solid var(--line); border-radius: 26px; padding: clamp(20px, 3vw, 30px); display: grid; gap: 18px; box-shadow: 0 30px 60px -45px rgba(2, 49, 14, 0.5); }
+.toggle { display: inline-flex; padding: 4px; border-radius: 999px; background: var(--paper); border: 1px solid var(--line); justify-self: start; }
+.toggle button { font: 700 0.92rem/1 var(--body); padding: 10px 18px; border-radius: 999px; border: 0; background: transparent; color: var(--ink-soft); cursor: pointer; }
+.toggle button[aria-pressed="true"] { background: var(--field); color: var(--on-field); }
+:root[data-theme="dark"] .toggle button[aria-pressed="true"] { color: #0C1510; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .toggle button[aria-pressed="true"] { color: #0C1510; } }
+.toggle button[data-lang="te"] { font-family: var(--telugu); font-weight: 700; }
+.demo-screen { display: grid; gap: 12px; }
+.demo-screen .big { font-family: var(--display); font-size: var(--step-2); font-weight: 800; line-height: 1.2; letter-spacing: -0.02em; min-height: 2.4em; }
+.demo-screen .big.te { font-family: var(--telugu); letter-spacing: 0; line-height: 1.5; font-size: var(--step-1); }
+.demo-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.demo-row span { font-size: 0.86rem; font-weight: 600; padding: 8px 12px; border-radius: 12px; background: var(--paper); border: 1px solid var(--line); }
+.demo-row span.primary { background: var(--saffron); border-color: var(--saffron); color: #fff; }
+.demo-note { font-size: 0.8rem; color: var(--ink-faint); }
+@media (max-width: 860px) { .lang-grid { grid-template-columns: 1fr; } }
+
+/* Trust */
+.trust-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; border-top: 1px solid var(--line); }
+.trust-item { padding: 28px 28px 28px 0; display: grid; gap: 10px; align-content: start; }
+.trust-item + .trust-item { padding-left: 28px; border-left: 1px solid var(--line); }
+.trust-item h3 { font-family: var(--body); font-size: 1.12rem; font-weight: 700; letter-spacing: 0; }
+.trust-item p { color: var(--ink-soft); font-size: 0.98rem; }
+.trust-item svg { width: 26px; height: 26px; color: var(--field); }
+@media (max-width: 860px) { .trust-grid { grid-template-columns: 1fr; } .trust-item, .trust-item + .trust-item { padding: 24px 0; border-left: 0; border-bottom: 1px solid var(--line); } }
+
+/* FAQ */
+.faq-grid { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: clamp(28px, 5vw, 72px); align-items: start; }
+.faq-list { display: grid; border-top: 1px solid var(--line); }
+.faq-list details { border-bottom: 1px solid var(--line); }
+.faq-list summary { list-style: none; cursor: pointer; padding: 22px 44px 22px 0; font-weight: 600; font-size: 1.06rem; position: relative; }
+.faq-list summary::-webkit-details-marker { display: none; }
+.faq-list summary::after { content: ""; position: absolute; right: 6px; top: 50%; width: 12px; height: 12px; border-right: 2px solid var(--ink-soft); border-bottom: 2px solid var(--ink-soft); transform: translateY(-70%) rotate(45deg); transition: transform .25s ease; }
+.faq-list details[open] summary::after { transform: translateY(-30%) rotate(-135deg); }
+.faq-list details p { padding: 0 44px 22px 0; color: var(--ink-soft); max-width: 62ch; }
+@media (max-width: 860px) { .faq-grid { grid-template-columns: 1fr; } }
+
+/* Closing CTA */
+.closing { position: relative; overflow: hidden; color: #fff; isolation: isolate; }
+.closing-bg { position: absolute; inset: 0; z-index: -2; }
+.closing-bg img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 70%; }
+.closing::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(100deg, rgba(1, 34, 10, 0.92) 0%, rgba(1, 34, 10, 0.75) 50%, rgba(1, 34, 10, 0.35) 100%); }
+.closing-inner { display: grid; gap: 24px; max-width: 640px; padding-block: clamp(80px, 11vw, 150px); }
+.closing .eyebrow { color: var(--turmeric); }
+.closing h2 { font-size: var(--step-3); }
+.closing p { font-size: var(--step-1); color: rgba(255,255,255,0.82); line-height: 1.5; }
+.contact-box { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.email { font-family: var(--mono); font-size: 0.98rem; padding: 14px 18px; border-radius: 14px; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.22); user-select: all; word-break: break-all; }
+.copy-btn { background: #fff; color: #01310E; }
+.copy-btn:hover { background: #F3F6F1; }
+.copy-status { font-size: 0.88rem; color: rgba(255,255,255,0.8); min-height: 1.4em; }
+
+/* Footer */
+.site-footer { padding-block: 48px 40px; border-top: 1px solid var(--line); }
+.foot-grid { display: grid; grid-template-columns: minmax(0, 1.4fr) repeat(3, minmax(0, 1fr)); gap: 32px; }
+.foot-brand { display: grid; gap: 14px; align-content: start; }
+.foot-brand img { width: 220px; max-width: 100%; }
+.foot-brand p { color: var(--ink-soft); font-size: 0.92rem; max-width: 34ch; }
+.foot-col h4 { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-faint); margin: 0 0 14px; }
+.foot-col ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; font-size: 0.94rem; }
+.foot-col a { text-decoration: none; color: var(--ink-soft); }
+.foot-col a:hover { color: var(--ink); }
+.foot-bottom { margin-top: 40px; padding-top: 22px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 0.84rem; color: var(--ink-faint); }
+.logo-light { display: block; }
+.logo-dark { display: none; background: #fff; border-radius: 14px; padding: 10px 14px; }
+:root[data-theme="dark"] .logo-light { display: none; }
+:root[data-theme="dark"] .logo-dark { display: block; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .logo-light { display: none; } :root:not([data-theme="light"]) .logo-dark { display: block; } }
+@media (max-width: 860px) { .foot-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .foot-brand { grid-column: 1 / -1; } }
+
+/* Header language switch: each option is written in its own language. */
+.lang-switch { display: inline-flex; padding: 3px; border-radius: 999px; background: var(--sheet); border: 1px solid var(--line); }
+.lang-switch button { font: 700 0.86rem/1 var(--body); padding: 9px 13px; border-radius: 999px; border: 0; background: transparent; color: var(--ink-soft); cursor: pointer; }
+.lang-switch button[lang="te"] { font-family: var(--telugu); font-size: 0.9rem; padding-block: 7px; }
+.lang-switch button[aria-pressed="true"] { background: var(--field); color: var(--on-field); }
+:root[data-theme="dark"] .lang-switch button[aria-pressed="true"] { color: #0C1510; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .lang-switch button[aria-pressed="true"] { color: #0C1510; } }
+.demo-label { font-family: var(--mono); font-size: 0.74rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-faint); }
+
+/* Telugu: vowel signs sit above and below the line, so give lines more height,
+   and drop letter-spacing (it breaks Telugu letter joining). */
+html[lang="te"] h1, html[lang="te"] h2, html[lang="te"] h3 { line-height: 1.35; letter-spacing: 0; }
+html[lang="te"] .hero h1 { font-size: clamp(2.3rem, 1.6rem + 3vw, 4.2rem); line-height: 1.3; }
+html[lang="te"] .eyebrow, html[lang="te"] .gloss, html[lang="te"] .demo-label, html[lang="te"] .board-head h3, html[lang="te"] .board th,
+html[lang="te"] .photo-caption, html[lang="te"] .chain-row h3 em, html[lang="te"] .foot-col h4, html[lang="te"] .track h3 .badge { letter-spacing: 0; text-transform: none; font-family: var(--telugu); }
+html[lang="te"] .eyebrow { font-size: 0.86rem; }
+html[lang="te"] .board th { font-size: 0.8rem; }
+html[lang="te"] body { line-height: 1.75; }
+html[lang="te"] .lede, html[lang="te"] .section-head p, html[lang="te"] .ex-copy > p { line-height: 1.7; }
+html[lang="te"] .gap-copy .pull { line-height: 1.45; }
+html[lang="te"] .demo-screen .big { font-size: var(--step-1); line-height: 1.5; }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <nav class="nav" aria-label="Main" data-i18n-attr="aria-label:nav.aria">
+      <a class="brand" href="#top" aria-label="ManaSantha home" data-i18n-attr="aria-label:nav.home">
+        <img src="assets/img/logo-mark.png" alt="" width="38" height="36">
+        <span class="brand-word"><span class="m">Mana</span><span class="s">Santha</span></span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#what" data-i18n="nav.what">What it is</a></li>
+        <li><a href="#farmers" data-i18n="nav.farmers">For farmers</a></li>
+        <li><a href="#buyers" data-i18n="nav.buyers">For buyers</a></li>
+        <li><a href="#how" data-i18n="nav.how">How it works</a></li>
+        <li><a href="#exchange" data-i18n="nav.exchange">Waste exchange</a></li>
+        <li><a href="#faq" data-i18n="nav.faq">FAQ</a></li>
+      </ul>
+      <div class="nav-cta">
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" id="lang-btn-en" data-set-lang="en" aria-pressed="true" lang="en">English</button>
+          <button type="button" id="lang-btn-te" data-set-lang="te" aria-pressed="false" lang="te">తెలుగు</button>
+        </div>
+        <a class="btn btn-primary nav-join" href="#join" data-i18n="nav.join">Join early access</a>
+        <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu" data-i18n-attr="aria-label:nav.menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </nav>
+    <div class="mobile-menu" id="mobile-menu" hidden>
+      <a href="#what" data-i18n="nav.what">What it is</a>
+      <a href="#farmers" data-i18n="nav.farmers">For farmers</a>
+      <a href="#buyers" data-i18n="nav.buyers">For buyers</a>
+      <a href="#how" data-i18n="nav.how">How it works</a>
+      <a href="#exchange" data-i18n="nav.exchange">Waste exchange</a>
+      <a href="#faq" data-i18n="nav.faq">FAQ</a>
+      <a href="#join" data-i18n="nav.join">Join early access</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <div class="name-meaning">
+          <span class="name-big" data-i18n="hero.name">ManaSantha</span>
+          <span class="gloss" data-i18n="hero.gloss">Mana Santha means “our market”</span>
+        </div>
+        <h1 data-i18n="hero.title"><span class="line">From our farmers</span> <span class="line">to <span class="accent">our homes.</span></span></h1>
+        <p class="lede" data-i18n="hero.lede">ManaSantha is a direct marketplace for Telangana’s farm produce. Farmers list their harvest at their own price. Households, vegetable shops, hotels and retailers buy straight from the farm, with no commission agents in between.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#farmers">
+            <span data-i18n="hero.ctaSell">I grow and sell</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a class="btn btn-ghost" href="#buyers" data-i18n="hero.ctaBuy">I want to buy</a>
+        </div>
+        <div class="hero-note">
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="hero.note1">Every farmer verified</span></span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="hero.note2">Pay the farmer in cash or UPI</span></span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="hero.note3">App in English and Telugu</span></span>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-photo">
+          <img src="assets/img/paddy-sunrise.jpg" alt="Young paddy fields at sunrise, with farmers walking between the plots" data-i18n-attr="alt:hero.photoAlt" width="1000" height="1779" fetchpriority="high">
+        </div>
+        <span class="photo-caption" data-i18n="hero.caption">Paddy at sunrise</span>
+
+        <article class="listing" aria-label="Example product listing" data-i18n-attr="aria-label:listing.aria">
+          <div class="listing-top">
+            <span class="pill pill-today" data-i18n="listing.today">● Available today</span>
+            <span class="pill pill-bulk" data-i18n="listing.bulk">Bulk</span>
+          </div>
+          <div>
+            <h3 data-i18n="listing.name">Turmeric, dried fingers</h3>
+            <div class="price">₹138<small data-i18n="unit.perKg"> / kg</small></div>
+          </div>
+          <div class="tiers" aria-label="Bulk prices" data-i18n-attr="aria-label:listing.tiersAria">
+            <div class="tier"><span data-i18n="listing.tier1">50 kg+</span><b>₹132</b></div>
+            <div class="tier"><span data-i18n="listing.tier2">1 qtl+</span><b>₹126</b></div>
+            <div class="tier"><span data-i18n="listing.min">Min. order</span><b data-i18n="listing.minValue">10 kg</b></div>
+          </div>
+          <div class="farmer-row">
+            <span class="avatar" aria-hidden="true">RG</span>
+            <div>
+              <div><b data-i18n="listing.farmer">Ramulu G.</b> · <span data-i18n="place.armoor">Armoor</span></div>
+              <span class="verified"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="listing.verified">Verified farmer</span></span>
+            </div>
+          </div>
+        </article>
+
+        <div class="order-chip" aria-label="Example order update" data-i18n-attr="aria-label:chip.aria">
+          <span class="dot" aria-hidden="true"></span>
+          <div><b data-i18n="chip.title">Order #1042 is ready</b><span data-i18n="chip.text">Pickup at the farm, pay on collection</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Proof strip -->
+  <section class="proof" aria-label="ManaSantha at a glance" data-i18n-attr="aria-label:proof.aria">
+    <div class="wrap proof-grid">
+      <div class="proof-item"><strong>0%</strong><span data-i18n="proof.1">Commission on farmer sales today</span></div>
+      <div class="proof-item"><strong data-i18n="proof.2v">1 to 2 days</strong><span data-i18n="proof.2">To verify a new farmer before listings go live</span></div>
+      <div class="proof-item"><strong>₹0</strong><span data-i18n="proof.3">Taken by the app. Buyers pay the farmer directly</span></div>
+      <div class="proof-item"><strong data-i18n="proof.4v">Nizamabad</strong><span data-i18n="proof.4">Our first district, in Telangana</span></div>
+    </div>
+  </section>
+
+  <!-- What it is -->
+  <section class="section" id="what">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow" data-i18n="what.eyebrow">What ManaSantha is</span>
+        <h2 data-i18n="what.title">The village market, on your phone.</h2>
+        <p data-i18n="what.text">A santha is the weekly market where farmers sell what they grew. ManaSantha keeps that idea and removes the distance: farmers and buyers find each other directly, every day of the week.</p>
+      </div>
+      <div class="gap-grid">
+        <div class="chain" aria-label="How produce usually travels compared with ManaSantha" data-i18n-attr="aria-label:what.chainAria">
+          <div class="chain-row">
+            <h3><span data-i18n="what.usual">The usual way</span> <em data-i18n="what.usualTag">4 hands</em></h3>
+            <div class="hops">
+              <span class="hop" data-i18n="who.farmer">Farmer</span><span class="hop-arrow" aria-hidden="true">→</span>
+              <span class="hop" data-i18n="who.agent">Commission agent</span><span class="hop-arrow" aria-hidden="true">→</span>
+              <span class="hop" data-i18n="who.wholesaler">Wholesaler</span><span class="hop-arrow" aria-hidden="true">→</span>
+              <span class="hop" data-i18n="who.retailer">Retailer</span><span class="hop-arrow" aria-hidden="true">→</span>
+              <span class="hop" data-i18n="who.you">You</span>
+            </div>
+          </div>
+          <div class="chain-row ours">
+            <h3><span data-i18n="what.ours">With ManaSantha</span> <em data-i18n="what.oursTag">Direct</em></h3>
+            <div class="hops">
+              <span class="hop end" data-i18n="who.farmer">Farmer</span><span class="hop-arrow" aria-hidden="true">→</span>
+              <span class="hop end" data-i18n="who.you">You</span>
+            </div>
+          </div>
+        </div>
+        <div class="gap-copy">
+          <p class="pull" data-i18n="what.pull">Farmers keep the full price. Buyers pay farm prices.</p>
+          <p data-i18n="what.p1">Every step between the field and the buyer adds a margin, and the farmer rarely sets it. On ManaSantha the farmer lists the crop, chooses the price and the bulk rates, and talks to the buyer directly.</p>
+          <p data-i18n="what.p2">Buyers see who grew their food, where it was grown and when it was harvested. They order in a few taps, collect it from the farm or have the farmer deliver it, and pay the farmer in cash or by UPI.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Farmers and buyers -->
+  <section class="section" style="padding-top: 0;">
+    <div class="wrap split">
+      <article class="side farmer" id="farmers">
+        <div class="side-photo">
+          <img src="assets/img/hands.jpg" alt="A farmer planting seedlings into a nursery tray" data-i18n-attr="alt:farmers.alt" width="1000" height="666" loading="lazy">
+          <span class="side-tag" data-i18n="farmers.tag">For farmers</span>
+        </div>
+        <div class="side-body">
+          <h3 data-i18n="farmers.title">Your crop, your price.</h3>
+          <ul class="ticks">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="farmers.1"><b>List a harvest in minutes.</b> Add a photo, price, quantity, minimum order and the village it ships from.</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="farmers.2"><b>Set bulk rates.</b> Lower the price per kg for shops and hotels that buy more.</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="farmers.3"><b>Sell before harvest.</b> List an upcoming harvest so buyers can pre-book it.</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="farmers.4"><b>Run it from one screen.</b> Orders, stock, upcoming harvests and earnings on your farm dashboard.</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="farmers.5"><b>Get paid directly.</b> Buyers pay you in cash or UPI. No commission today.</span></li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="side" id="buyers">
+        <div class="side-photo">
+          <img src="assets/img/market.jpg" alt="A market stall stacked with fresh vegetables and fruit" data-i18n-attr="alt:buyers.alt" width="1000" height="666" loading="lazy">
+          <span class="side-tag" data-i18n="buyers.tag">For buyers</span>
+        </div>
+        <div class="side-body">
+          <h3 data-i18n="buyers.title">Fresh produce at farm prices.</h3>
+          <div class="who" aria-label="Who buys on ManaSantha" data-i18n-attr="aria-label:buyers.whoAria">
+            <span data-i18n="buyers.w1">Households</span><span data-i18n="buyers.w2">Vegetable shops</span><span data-i18n="buyers.w3">Hotels</span><span data-i18n="buyers.w4">Messes</span><span data-i18n="buyers.w5">Retailers</span>
+          </div>
+          <ul class="ticks">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="buyers.1"><b>See what’s fresh near you.</b> Available today, tomorrow’s harvest and what’s in season.</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="buyers.2"><b>Buy more, pay less.</b> Bulk prices are shown on every product that has them.</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="buyers.3"><b>Pre-book the next harvest.</b> Reserve bulk quantities before they reach the market.</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="buyers.4"><b>Pickup or delivery.</b> Collect from the farm, or choose the farmer’s delivery where offered.</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="buyers.5"><b>Track every order.</b> From placed to ready for pickup, and cancel while it’s still early.</span></li>
+          </ul>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section class="section how" id="how">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow" data-i18n="how.eyebrow">How it works</span>
+        <h2 data-i18n="how.title">Three steps on each side of the sale.</h2>
+        <p data-i18n="how.text">Sign in with your mobile number and a one-time code. One account can buy, and once verified, sell too.</p>
+      </div>
+      <div class="tracks">
+        <div class="track">
+          <h3><span class="badge" data-i18n="who.farmer">Farmer</span> <span data-i18n="how.sellTitle">Selling your harvest</span></h3>
+          <ol class="steps">
+            <li><div><b data-i18n="how.s1">Register your farm</b><p data-i18n="how.s1t">Tap Become a seller and add your village, mandal, farm details and size. Our team verifies you, usually in 1 to 2 working days.</p></div></li>
+            <li><div><b data-i18n="how.s2">List your produce</b><p data-i18n="how.s2t">Switch to My Farm and add products with your price, bulk rates, quantity and availability: today, tomorrow or an upcoming harvest.</p></div></li>
+            <li><div><b data-i18n="how.s3">Accept orders and hand over</b><p data-i18n="how.s3t">Orders arrive on your phone. Accept, prepare and mark ready. The buyer pays you when they collect or receive it.</p></div></li>
+          </ol>
+        </div>
+        <div class="track">
+          <h3><span class="badge" data-i18n="who.buyer">Buyer</span> <span data-i18n="how.buyTitle">Buying from the farm</span></h3>
+          <ol class="steps">
+            <li><div><b data-i18n="how.b1">Find produce near you</b><p data-i18n="how.b1t">Search, browse by category, or check what’s available today from verified farmers around your town.</p></div></li>
+            <li><div><b data-i18n="how.b2">Place your order</b><p data-i18n="how.b2t">Choose the quantity, then pickup or delivery, and pay on pickup, on delivery or by UPI. Each order goes to one farmer.</p></div></li>
+            <li><div><b data-i18n="how.b3">Collect and pay the farmer</b><p data-i18n="how.b3t">Follow the order until it’s ready, then collect it and pay the farmer directly. Rate the farmer afterwards.</p></div></li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="rail-wrap">
+        <p data-i18n="rail.intro">Both sides see the same order status at every step.</p>
+        <ol class="rail">
+          <li><span class="node" aria-hidden="true"></span><b data-i18n="rail.1">Placed</b><span data-i18n="rail.1t">Buyer sends the order</span></li>
+          <li><span class="node" aria-hidden="true"></span><b data-i18n="rail.2">Accepted</b><span data-i18n="rail.2t">Farmer confirms it</span></li>
+          <li><span class="node" aria-hidden="true"></span><b data-i18n="rail.3">Preparing</b><span data-i18n="rail.3t">Harvested and packed</span></li>
+          <li><span class="node" aria-hidden="true"></span><b data-i18n="rail.4">Ready for pickup</b><span data-i18n="rail.4t">Waiting at the farm</span></li>
+          <li><span class="node" aria-hidden="true"></span><b data-i18n="rail.5">Completed</b><span data-i18n="rail.5t">Handed over and paid</span></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- Rate board -->
+  <section class="section">
+    <div class="wrap board-grid">
+      <div class="board" role="region" aria-label="Example market rates" data-i18n-attr="aria-label:board.aria">
+        <div class="board-head">
+          <h3 data-i18n="board.title">Today’s santha rates</h3>
+          <span data-i18n="board.district">Nizamabad district</span>
+        </div>
+        <div class="board-table-wrap">
+          <table>
+            <thead><tr><th scope="col" data-i18n="board.produce">Produce</th><th scope="col" data-i18n="board.from">From</th><th scope="col" data-i18n="board.when">When</th><th scope="col" style="text-align:right" data-i18n="board.rate">Rate</th></tr></thead>
+            <tbody>
+              <tr><td class="crop" data-i18n="crop.turmeric">Turmeric</td><td class="from" data-i18n="place.armoor">Armoor</td><td><span class="when today" data-i18n="when.today">Today</span></td><td class="rate">₹138<small data-i18n="unit.kg">/kg</small></td></tr>
+              <tr><td class="crop" data-i18n="crop.paddy">Sona Masoori paddy</td><td class="from" data-i18n="place.bodhan">Bodhan</td><td><span class="when soon" data-i18n="when.prebook">Pre-book</span></td><td class="rate">₹2,320<small data-i18n="unit.qtl">/qtl</small></td></tr>
+              <tr><td class="crop" data-i18n="crop.tomato">Tomato</td><td class="from" data-i18n="place.dichpally">Dichpally</td><td><span class="when today" data-i18n="when.today">Today</span></td><td class="rate">₹18<small data-i18n="unit.kg">/kg</small></td></tr>
+              <tr><td class="crop" data-i18n="crop.chilli">Red chilli</td><td class="from" data-i18n="place.yedapally">Yedapally</td><td><span class="when tmrw" data-i18n="when.tomorrow">Tomorrow</span></td><td class="rate">₹164<small data-i18n="unit.kg">/kg</small></td></tr>
+              <tr><td class="crop" data-i18n="crop.maize">Maize</td><td class="from" data-i18n="place.balkonda">Balkonda</td><td><span class="when soon" data-i18n="when.prebook">Pre-book</span></td><td class="rate">₹2,150<small data-i18n="unit.qtl">/qtl</small></td></tr>
+              <tr><td class="crop" data-i18n="crop.gongura">Gongura</td><td class="from" data-i18n="place.makloor">Makloor</td><td><span class="when today" data-i18n="when.today">Today</span></td><td class="rate">₹30<small data-i18n="unit.bunch">/bunch</small></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="board-foot" data-i18n="board.foot">Example listings to show the format. Real prices are set by each farmer in the app.</p>
+      </div>
+      <div class="feature-list">
+        <div class="section-head" style="margin-bottom: 4px;">
+          <span class="eyebrow" data-i18n="feat.eyebrow">Built for real farm trade</span>
+          <h2 data-i18n="feat.title">Sold the way farmers already sell.</h2>
+        </div>
+        <div class="feature">
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h18M6 7v12h12V7M9 11h6"/></svg></span>
+          <div><h3 data-i18n="feat.1">Real units</h3><p data-i18n="feat.1t">Kilograms, quintals, bags, bunches, dozens and pieces, with a minimum order set by the farmer.</p></div>
+        </div>
+        <div class="feature">
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>
+          <div><h3 data-i18n="feat.2">Bulk price tiers</h3><p data-i18n="feat.2t">The price per unit drops at quantities the farmer chooses, so a hotel buying a quintal pays less per kg than a household.</p></div>
+        </div>
+        <div class="feature">
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg></span>
+          <div><h3 data-i18n="feat.3">Harvest dates</h3><p data-i18n="feat.3t">Every listing shows when it was harvested and when it’s available: today, tomorrow, or a future harvest you can pre-book.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Categories -->
+  <section class="section" style="padding-top: 0;" aria-labelledby="cats-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow" data-i18n="cats.eyebrow">What’s on the market</span>
+        <h2 id="cats-title" data-i18n="cats.title">Everything a Telangana farm grows.</h2>
+      </div>
+      <div class="cats">
+        <figure class="cat"><img src="assets/categories/vegetables.jpg" alt="" loading="lazy" width="360" height="360"><figcaption data-i18n="cat.vegetables">Vegetables</figcaption></figure>
+        <figure class="cat"><img src="assets/categories/leafy-vegetables.jpg" alt="" loading="lazy" width="360" height="360"><figcaption data-i18n="cat.leafy">Leafy greens</figcaption></figure>
+        <figure class="cat"><img src="assets/categories/fruits.jpg" alt="" loading="lazy" width="360" height="360"><figcaption data-i18n="cat.fruits">Fruits</figcaption></figure>
+        <figure class="cat"><img src="assets/categories/paddy.jpg" alt="" loading="lazy" width="360" height="360"><figcaption data-i18n="cat.paddy">Paddy</figcaption></figure>
+        <figure class="cat"><img src="assets/categories/rice.jpg" alt="" loading="lazy" width="360" height="360"><figcaption data-i18n="cat.rice">Rice</figcaption></figure>
+        <figure class="cat"><img src="assets/categories/grains.jpg" alt="" loading="lazy" width="360" height="360"><figcaption data-i18n="cat.grains">Grains</figcaption></figure>
+        <figure class="cat"><img src="assets/categories/pulses.jpg" alt="" loading="lazy" width="360" height="360"><figcaption data-i18n="cat.pulses">Pulses</figcaption></figure>
+        <figure class="cat"><img src="assets/categories/spices.jpg" alt="" loading="lazy" width="360" height="360"><figcaption data-i18n="cat.spices">Spices</figcaption></figure>
+        <figure class="cat"><img src="assets/categories/oilseeds.jpg" alt="" loading="lazy" width="360" height="360"><figcaption data-i18n="cat.oilseeds">Oilseeds</figcaption></figure>
+        <figure class="cat"><img src="assets/categories/dairy-eggs.jpg" alt="" loading="lazy" width="360" height="360"><figcaption data-i18n="cat.dairy">Dairy &amp; eggs</figcaption></figure>
+        <figure class="cat"><img src="assets/categories/flowers.jpg" alt="" loading="lazy" width="360" height="360"><figcaption data-i18n="cat.flowers">Flowers</figcaption></figure>
+        <figure class="cat"><img src="assets/categories/other.jpg" alt="" loading="lazy" width="360" height="360"><figcaption data-i18n="cat.more">And more</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- Waste exchange -->
+  <section class="section exchange" id="exchange">
+    <div class="wrap ex-grid">
+      <div class="ex-tiles">
+        <div class="ex-tile"><img src="assets/exchange/dung.jpg" alt="A cow grazing in a pasture" data-i18n-attr="alt:ex.dungAlt" loading="lazy" width="480" height="480"><span data-i18n="ex.dung">Cow dung</span></div>
+        <div class="ex-tile"><img src="assets/exchange/crop_residue.jpg" alt="Farmers gathering straw bales" data-i18n-attr="alt:ex.residueAlt" loading="lazy" width="480" height="480"><span data-i18n="ex.residue">Crop residue</span></div>
+        <div class="ex-tile"><img src="assets/exchange/vegetable_waste.jpg" alt="Vegetables lying on soil" data-i18n-attr="alt:ex.vegAlt" loading="lazy" width="480" height="480"><span data-i18n="ex.veg">Vegetable waste</span></div>
+        <div class="ex-tile"><img src="assets/exchange/compost.jpg" alt="Hands holding a pile of compost" data-i18n-attr="alt:ex.compostAlt" loading="lazy" width="480" height="480"><span data-i18n="ex.compost">Compost</span></div>
+      </div>
+      <div class="ex-copy">
+        <span class="eyebrow" data-i18n="ex.eyebrow">Waste Exchange</span>
+        <h2 data-i18n="ex.title">Nothing from the farm goes to waste.</h2>
+        <p data-i18n="ex.text">Post the organic waste you have: cow dung, straw and husk, spoilt vegetables, kitchen waste or compost. A neighbour who needs it for their field or compost pit sends a request, and you choose who collects it.</p>
+        <div class="ex-rules">
+          <div class="ex-rule"><b data-i18n="ex.r1">Free or priced</b><span data-i18n="ex.r1t">Give it away, or set one price for the whole lot.</span></div>
+          <div class="ex-rule"><b data-i18n="ex.r2">Measured your way</b><span data-i18n="ex.r2t">In kilograms, bags, tonnes or tractor loads.</span></div>
+          <div class="ex-rule"><b data-i18n="ex.r3">You pick who collects</b><span data-i18n="ex.r3t">Accept one request; the others are told it’s taken.</span></div>
+          <div class="ex-rule no"><b data-i18n="ex.r4">Organic only</b><span data-i18n="ex.r4t">Never plastic, glass, metal, medical or chemical waste.</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Language -->
+  <section class="section" aria-labelledby="lang-title">
+    <div class="wrap lang-grid">
+      <div class="section-head" style="margin-bottom: 0;">
+        <span class="eyebrow" data-i18n="lang.eyebrow">In your language</span>
+        <h2 id="lang-title" data-i18n="lang.title">The whole app in English and Telugu.</h2>
+        <p data-i18n="lang.text">Many farmers prefer to read in Telugu, so every screen of the app is in both languages, from the welcome screen to order updates. Switch with one tap, even before you sign in. This page works the same way: use the switch at the top.</p>
+      </div>
+      <div class="lang-demo">
+        <p class="demo-label" data-i18n="lang.demoLabel">How the app reads in English</p>
+        <div class="demo-screen">
+          <div class="big" data-i18n="lang.demoTitle">Your crop, your price.</div>
+          <div class="demo-row">
+            <span data-i18n="lang.demoAvail">Available Today</span>
+            <span data-i18n="lang.demoStatus">Ready for Pickup</span>
+            <span data-i18n="lang.demoPrebook">Pre-book</span>
+            <span class="primary" data-i18n="lang.demoCart">Add to cart</span>
+          </div>
+        </div>
+        <p class="demo-note" data-i18n="lang.demoNote">Labels taken from the ManaSantha app.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Trust -->
+  <section class="section" style="padding-top: 0;" aria-labelledby="trust-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow" data-i18n="trust.eyebrow">Trust</span>
+        <h2 id="trust-title" data-i18n="trust.title">Built on knowing who you trade with.</h2>
+      </div>
+      <div class="trust-grid">
+        <div class="trust-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg>
+          <h3 data-i18n="trust.1">Verified farmers</h3>
+          <p data-i18n="trust.1t">Our team reviews every seller’s registration before their listings go live. Each product shows the farmer and the village it comes from.</p>
+        </div>
+        <div class="trust-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="13" rx="2"/><path d="M2 10h20M6 15h4"/></svg>
+          <h3 data-i18n="trust.2">No money held by the app</h3>
+          <p data-i18n="trust.2t">You pay the farmer directly, in cash on pickup or delivery, or by UPI. ManaSantha never takes payment in the app.</p>
+        </div>
+        <div class="trust-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 17.3 6.2 20.5l1.1-6.5L2.6 9.4l6.5-.9L12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5z"/></svg>
+          <h3 data-i18n="trust.3">Ratings after every order</h3>
+          <p data-i18n="trust.3t">Buyers rate the farmer once an order is complete, so good growers are easy to find and come back to.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section" id="faq" style="padding-top: 0;">
+    <div class="wrap faq-grid">
+      <div class="section-head">
+        <span class="eyebrow" data-i18n="faq.eyebrow">Questions</span>
+        <h2 data-i18n="faq.title">Good to know.</h2>
+        <p data-i18n="faq.text">Something not covered here? Write to us and we usually reply within one working day.</p>
+      </div>
+      <div class="faq-list">
+        <details><summary data-i18n="faq.q1">How do I pay for an order?</summary><p data-i18n="faq.a1">You pay the farmer directly: cash when you pick up or receive the produce, or by UPI if the farmer shares a UPI ID after accepting. ManaSantha never takes payment in the app.</p></details>
+        <details><summary data-i18n="faq.q2">How do I start selling?</summary><p data-i18n="faq.a2">Sign in, go to Profile and tap Become a seller. Fill in your farm details and submit. Our team verifies every farmer before listings go live, usually within 1 to 2 working days.</p></details>
+        <details><summary data-i18n="faq.q3">Does ManaSantha take a commission?</summary><p data-i18n="faq.a3">Not today. Buyers pay the farmer in full, in cash or by UPI, when they collect or receive the produce.</p></details>
+        <details><summary data-i18n="faq.q4">What is pre-booking an upcoming harvest?</summary><p data-i18n="faq.a4">Farmers list crops before harvest so you can reserve them, often in bulk. You collect them when the harvest date arrives.</p></details>
+        <details><summary data-i18n="faq.q5">Can I cancel an order?</summary><p data-i18n="faq.a5">Yes, while the order is Placed or Accepted. Open it in My Orders and tap Cancel order. Once the farmer starts preparing it, contact the farmer or our support team.</p></details>
+        <details><summary data-i18n="faq.q6">Why does each order go to one farmer?</summary><p data-i18n="faq.a6">Each order is prepared and handed over by one farmer. To buy from another farmer, place a separate order.</p></details>
+        <details><summary data-i18n="faq.q7">Where is ManaSantha available?</summary><p data-i18n="faq.a7">We are starting in Nizamabad district, Telangana, and will open more districts as farmers join.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Closing CTA -->
+  <section class="closing" id="join" aria-labelledby="join-title">
+    <div class="closing-bg"><img src="assets/img/farm.jpg" alt="" loading="lazy" width="1000" height="563"></div>
+    <div class="wrap">
+      <div class="closing-inner">
+        <span class="eyebrow" data-i18n="join.eyebrow">Launching in Nizamabad</span>
+        <h2 id="join-title" data-i18n="join.title">Be among the first farmers and buyers on ManaSantha.</h2>
+        <p data-i18n="join.text">The app is coming to Android and iPhone. Email us your name, village and whether you grow or buy, and we’ll help you get started on launch day.</p>
+        <div class="contact-box">
+          <span class="email" id="email">manasantha.support@gmail.com</span>
+          <button class="btn copy-btn" type="button" id="copy-email" data-i18n="join.copy">Copy email</button>
+          <a class="btn btn-primary" id="mail-link" href="mailto:manasantha.support@gmail.com?subject=ManaSantha%20early%20access" data-i18n="join.write">Write to us</a>
+        </div>
+        <p class="copy-status" id="copy-status" role="status"></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <img class="logo-light" src="assets/img/logo-full.png" alt="ManaSantha: from our farmers to our homes" width="220" height="53">
+        <img class="logo-dark" src="assets/img/logo-full.png" alt="" width="220" height="53">
+        <p data-i18n="foot.about">A direct farm-to-buyer marketplace for Telangana. ManaSantha means “our market”.</p>
+      </div>
+      <div class="foot-col">
+        <h4 data-i18n="foot.product">Product</h4>
+        <ul><li><a href="#farmers" data-i18n="nav.farmers">For farmers</a></li><li><a href="#buyers" data-i18n="nav.buyers">For buyers</a></li><li><a href="#exchange" data-i18n="nav.exchange">Waste exchange</a></li></ul>
+      </div>
+      <div class="foot-col">
+        <h4 data-i18n="foot.learn">Learn</h4>
+        <ul><li><a href="#what" data-i18n="nav.what">What it is</a></li><li><a href="#how" data-i18n="nav.how">How it works</a></li><li><a href="#faq" data-i18n="nav.faq">FAQ</a></li></ul>
+      </div>
+      <div class="foot-col">
+        <h4 data-i18n="foot.contact">Contact</h4>
+        <ul><li><a href="#join" data-i18n="foot.early">Early access</a></li><li data-i18n="foot.place">Nizamabad, Telangana</li></ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span id="year">2026</span> ManaSantha. <span data-i18n="foot.tagline">From our farmers to our homes.</span></span>
+      <span data-i18n="foot.photos">Photos: Pexels and Unsplash (free licenses).</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  /* Telugu text for every [data-i18n] key. English lives in the HTML itself, so the page
+     reads correctly without JavaScript and for search engines. */
+  var TE = {
+    'meta.title': 'ManaSantha | మన రైతుల నుండి మన ఇంటికి',
+    'meta.description': 'ManaSantha (మన సంత) రైతులను నేరుగా కుటుంబాలు, కూరగాయల షాపులు, హోటళ్ళు, వ్యాపారులతో కలుపుతుంది. రైతే ధర నిర్ణయిస్తారు; కొనుగోలుదారులకు పొలం ధరకే తాజా పంట. నిజామాబాద్, తెలంగాణ నుండి ప్రారంభం.',
+
+    'nav.aria': 'ప్రధాన మెనూ', 'nav.home': 'ManaSantha హోమ్', 'nav.menu': 'మెనూ తెరవండి',
+    'nav.what': 'ఇది ఏమిటి', 'nav.farmers': 'రైతులకు', 'nav.buyers': 'కొనుగోలుదారులకు', 'nav.how': 'ఎలా పనిచేస్తుంది',
+    'nav.exchange': 'వ్యర్థాల మార్పిడి', 'nav.faq': 'ప్రశ్నలు', 'nav.join': 'ముందుగా చేరండి',
+
+    'hero.name': 'మన సంత',
+    'hero.gloss': 'మనందరి మార్కెట్',
+    'hero.title': '<span class="line">మన రైతుల నుండి</span> <span class="line"><span class="accent">మన ఇంటికి.</span></span>',
+    'hero.lede': 'ManaSantha తెలంగాణ పంటల కోసం నేరుగా అమ్మే, కొనే మార్కెట్. రైతులు తమ పంటను తామే నిర్ణయించిన ధరకు పెడతారు. కుటుంబాలు, కూరగాయల షాపులు, హోటళ్ళు, వ్యాపారులు మధ్యలో కమీషన్ ఏజెంట్లు లేకుండా నేరుగా పొలం నుండే కొంటారు.',
+    'hero.ctaSell': 'నేను పండించి అమ్ముతాను', 'hero.ctaBuy': 'నేను కొనాలనుకుంటున్నాను',
+    'hero.note1': 'ప్రతి రైతు ధృవీకరించబడతారు', 'hero.note2': 'రైతుకు నగదు లేదా UPI తో చెల్లించండి', 'hero.note3': 'యాప్ తెలుగులో, ఇంగ్లీషులో',
+    'hero.photoAlt': 'సూర్యోదయం వేళ వరి నారు పొలాలు, మడుల మధ్య నడుస్తున్న రైతులు',
+    'hero.caption': 'సూర్యోదయం వేళ వరి పొలం',
+
+    'listing.aria': 'ఉదాహరణ ఉత్పత్తి', 'listing.today': '● ఈ రోజు దొరుకుతుంది', 'listing.bulk': 'బల్క్',
+    'listing.name': 'పసుపు, ఎండు కొమ్ములు', 'listing.tiersAria': 'బల్క్ ధరలు',
+    'listing.tier1': '50 కిలోలు+', 'listing.tier2': '1 క్వింటా+', 'listing.min': 'కనీస ఆర్డర్', 'listing.minValue': '10 కిలో',
+    'listing.farmer': 'రాములు జి.', 'listing.verified': 'ధృవీకరించిన రైతు',
+    'chip.aria': 'ఉదాహరణ ఆర్డర్ సమాచారం', 'chip.title': 'ఆర్డర్ #1042 సిద్ధంగా ఉంది', 'chip.text': 'పొలం దగ్గర తీసుకోండి, తీసుకునేటప్పుడు చెల్లించండి',
+    'unit.perKg': ' / కిలో', 'unit.kg': '/కిలో', 'unit.qtl': '/క్వింటా', 'unit.bunch': '/కట్ట',
+
+    'proof.aria': 'ManaSantha ఒక్క చూపులో',
+    'proof.1': 'ప్రస్తుతం రైతుల అమ్మకాలపై కమీషన్', 'proof.2v': '1 నుండి 2 రోజులు', 'proof.2': 'కొత్త రైతును ధృవీకరించడానికి పట్టే సమయం',
+    'proof.3': 'యాప్ ఏమీ తీసుకోదు. కొనుగోలుదారులు నేరుగా రైతుకే చెల్లిస్తారు', 'proof.4v': 'నిజామాబాద్', 'proof.4': 'తెలంగాణలో మా మొదటి జిల్లా',
+
+    'what.eyebrow': 'ManaSantha అంటే ఏమిటి',
+    'what.title': 'ఊరి సంత, ఇప్పుడు మీ ఫోన్‌లో.',
+    'what.text': 'సంత అంటే రైతులు తాము పండించింది అమ్మే వారపు మార్కెట్. ManaSantha అదే ఆలోచనతో, దూరాన్ని తొలగిస్తుంది: రైతులు, కొనుగోలుదారులు వారంలో ప్రతి రోజూ నేరుగా ఒకరినొకరు కలుస్తారు.',
+    'what.chainAria': 'సాధారణంగా పంట ఎలా చేతులు మారుతుంది, ManaSantha లో ఎలా',
+    'what.usual': 'సాధారణ పద్ధతి', 'what.usualTag': '4 చేతులు', 'what.ours': 'ManaSantha తో', 'what.oursTag': 'నేరుగా',
+    'who.farmer': 'రైతు', 'who.buyer': 'కొనుగోలుదారు', 'who.agent': 'కమీషన్ ఏజెంట్', 'who.wholesaler': 'హోల్‌సేల్ వ్యాపారి', 'who.retailer': 'చిల్లర వ్యాపారి', 'who.you': 'మీరు',
+    'what.pull': 'రైతుకు పూర్తి ధర. కొనుగోలుదారుకు పొలం ధర.',
+    'what.p1': 'పొలం నుండి కొనుగోలుదారు వరకు ప్రతి అడుగులో ఒక లాభం కలుస్తుంది, దానిని రైతు నిర్ణయించడు. ManaSantha లో రైతే పంటను పెడతారు, ధర, బల్క్ ధరలు నిర్ణయిస్తారు, కొనుగోలుదారుతో నేరుగా మాట్లాడతారు.',
+    'what.p2': 'తమ ఆహారాన్ని ఎవరు, ఎక్కడ పండించారో, ఎప్పుడు కోశారో కొనుగోలుదారులు చూస్తారు. కొన్ని ట్యాప్‌లలో ఆర్డర్ చేసి, పొలం దగ్గర తీసుకుంటారు లేదా రైతు డెలివరీ పొందుతారు, రైతుకు నగదు లేదా UPI తో చెల్లిస్తారు.',
+
+    'farmers.alt': 'నారు ట్రేలో మొక్కలు నాటుతున్న రైతు', 'farmers.tag': 'రైతులకు', 'farmers.title': 'మీ పంట, మీ ధర.',
+    'farmers.1': '<b>నిమిషాల్లో పంటను పెట్టండి.</b> ఫోటో, ధర, పరిమాణం, కనీస ఆర్డర్, ఏ ఊరి నుండో ఇవ్వండి.',
+    'farmers.2': '<b>బల్క్ ధరలు పెట్టండి.</b> ఎక్కువ కొనే షాపులు, హోటళ్ళకు కిలో ధర తగ్గించండి.',
+    'farmers.3': '<b>కోతకు ముందే అమ్మండి.</b> రాబోయే పంటను పెడితే కొనుగోలుదారులు ముందే బుక్ చేసుకుంటారు.',
+    'farmers.4': '<b>అంతా ఒకే స్క్రీన్‌లో.</b> ఆర్డర్లు, స్టాక్, రాబోయే పంటలు, ఆదాయం మీ పొలం డాష్‌బోర్డ్‌లో.',
+    'farmers.5': '<b>డబ్బు నేరుగా మీకే.</b> కొనుగోలుదారులు నగదు లేదా UPI తో మీకే చెల్లిస్తారు. ప్రస్తుతం కమీషన్ లేదు.',
+
+    'buyers.alt': 'తాజా కూరగాయలు, పండ్లతో నిండిన మార్కెట్ దుకాణం', 'buyers.tag': 'కొనుగోలుదారులకు', 'buyers.title': 'పొలం ధరకే తాజా పంట.',
+    'buyers.whoAria': 'ManaSantha లో ఎవరు కొంటారు',
+    'buyers.w1': 'కుటుంబాలు', 'buyers.w2': 'కూరగాయల షాపులు', 'buyers.w3': 'హోటళ్ళు', 'buyers.w4': 'మెస్‌లు', 'buyers.w5': 'చిల్లర వ్యాపారులు',
+    'buyers.1': '<b>దగ్గరలో తాజాగా ఏముందో చూడండి.</b> ఈ రోజు దొరికేవి, రేపటి పంట, ఈ కాలంలో పండేవి.',
+    'buyers.2': '<b>ఎక్కువ కొనండి, తక్కువ చెల్లించండి.</b> బల్క్ ధరలు ఉన్న ప్రతి ఉత్పత్తిపై కనిపిస్తాయి.',
+    'buyers.3': '<b>తదుపరి పంటను ముందే బుక్ చేసుకోండి.</b> మార్కెట్‌కు రాకముందే పెద్ద మొత్తాలు రిజర్వ్ చేసుకోండి.',
+    'buyers.4': '<b>పికప్ లేదా డెలివరీ.</b> పొలం దగ్గర తీసుకోండి, లేదా రైతు డెలివరీ ఇస్తే అది ఎంచుకోండి.',
+    'buyers.5': '<b>ప్రతి ఆర్డర్‌ను గమనించండి.</b> ఆర్డర్ చేసినప్పటి నుండి సిద్ధమయ్యే వరకు; మొదట్లో అయితే రద్దు కూడా చేయవచ్చు.',
+
+    'how.eyebrow': 'ఎలా పనిచేస్తుంది', 'how.title': 'అమ్మకానికి రెండు వైపులా మూడు అడుగులు.',
+    'how.text': 'మీ మొబైల్ నంబర్, OTP తో లాగిన్ అవ్వండి. ఒకే ఖాతాతో కొనవచ్చు, ధృవీకరణ తర్వాత అమ్మవచ్చు కూడా.',
+    'how.sellTitle': 'మీ పంటను అమ్మడం', 'how.buyTitle': 'పొలం నుండి కొనడం',
+    'how.s1': 'మీ పొలాన్ని నమోదు చేయండి', 'how.s1t': '‘అమ్మకందారుగా చేరండి’ నొక్కి మీ గ్రామం, మండలం, పొలం వివరాలు, విస్తీర్ణం ఇవ్వండి. మా టీమ్ సాధారణంగా 1 నుండి 2 పని దినాల్లో ధృవీకరిస్తుంది.',
+    'how.s2': 'మీ పంటను పెట్టండి', 'how.s2t': '‘నా పొలం’కు మారి మీ ధర, బల్క్ ధరలు, పరిమాణం, ఎప్పుడు దొరుకుతుందో (ఈ రోజు, రేపు లేదా రాబోయే పంట) ఇచ్చి ఉత్పత్తులు జోడించండి.',
+    'how.s3': 'ఆర్డర్ అంగీకరించి అప్పగించండి', 'how.s3t': 'ఆర్డర్లు మీ ఫోన్‌కు వస్తాయి. అంగీకరించి, సిద్ధం చేసి, సిద్ధమని గుర్తించండి. కొనుగోలుదారు తీసుకున్నప్పుడు మీకు చెల్లిస్తారు.',
+    'how.b1': 'దగ్గరలో పంటను వెతకండి', 'how.b1t': 'వెతకండి, వర్గాల వారీగా చూడండి, లేదా మీ ఊరి చుట్టూ ధృవీకరించిన రైతుల దగ్గర ఈ రోజు ఏముందో చూడండి.',
+    'how.b2': 'ఆర్డర్ చేయండి', 'how.b2t': 'పరిమాణం ఎంచుకుని, పికప్ లేదా డెలివరీ ఎంచుకోండి. పికప్ సమయంలో, డెలివరీ సమయంలో లేదా UPI తో చెల్లించండి. ప్రతి ఆర్డర్ ఒక్క రైతుకే వెళ్తుంది.',
+    'how.b3': 'తీసుకుని రైతుకు చెల్లించండి', 'how.b3t': 'ఆర్డర్ సిద్ధమయ్యే వరకు గమనించి, తీసుకుని రైతుకు నేరుగా చెల్లించండి. తర్వాత రైతుకు రేటింగ్ ఇవ్వండి.',
+    'rail.intro': 'ప్రతి అడుగులో ఇద్దరికీ ఒకే ఆర్డర్ స్థితి కనిపిస్తుంది.',
+    'rail.1': 'ఆర్డర్ చేశారు', 'rail.1t': 'కొనుగోలుదారు ఆర్డర్ పంపుతారు',
+    'rail.2': 'అంగీకరించారు', 'rail.2t': 'రైతు నిర్ధారిస్తారు',
+    'rail.3': 'సిద్ధం చేస్తున్నారు', 'rail.3t': 'కోసి, ప్యాక్ చేస్తారు',
+    'rail.4': 'తీసుకెళ్ళడానికి సిద్ధం', 'rail.4t': 'పొలం దగ్గర ఎదురుచూస్తోంది',
+    'rail.5': 'పూర్తయింది', 'rail.5t': 'అప్పగించారు, డబ్బు చెల్లించారు',
+
+    'board.aria': 'ఉదాహరణ మార్కెట్ ధరలు', 'board.title': 'ఈ రోజు సంత ధరలు', 'board.district': 'నిజామాబాద్ జిల్లా',
+    'board.produce': 'పంట', 'board.from': 'ఊరు', 'board.when': 'ఎప్పుడు', 'board.rate': 'ధర',
+    'board.foot': 'ఆకృతి చూపడానికి ఇవి ఉదాహరణలు మాత్రమే. అసలు ధరలను యాప్‌లో ప్రతి రైతు నిర్ణయిస్తారు.',
+    'crop.turmeric': 'పసుపు', 'crop.paddy': 'సోనా మసూరి వరి', 'crop.tomato': 'టమాటా', 'crop.chilli': 'ఎండు మిర్చి', 'crop.maize': 'మొక్కజొన్న', 'crop.gongura': 'గోంగూర',
+    'place.armoor': 'ఆర్మూర్', 'place.bodhan': 'బోధన్', 'place.dichpally': 'డిచ్‌పల్లి', 'place.yedapally': 'ఎడపల్లి', 'place.balkonda': 'బాల్కొండ', 'place.makloor': 'మాక్లూర్',
+    'when.today': 'ఈ రోజు', 'when.tomorrow': 'రేపు', 'when.prebook': 'ముందే బుక్',
+    'feat.eyebrow': 'నిజమైన వ్యవసాయ వ్యాపారం కోసం', 'feat.title': 'రైతులు ఇప్పటికే అమ్మే పద్ధతిలోనే.',
+    'feat.1': 'అసలైన కొలతలు', 'feat.1t': 'కిలోలు, క్వింటాళ్ళు, బస్తాలు, కట్టలు, డజన్లు, ఒక్కొక్కటిగా; కనీస ఆర్డర్ రైతే నిర్ణయిస్తారు.',
+    'feat.2': 'బల్క్ ధర శ్రేణులు', 'feat.2t': 'రైతు ఎంచుకున్న పరిమాణాల దగ్గర ఒక్కో యూనిట్ ధర తగ్గుతుంది. క్వింటా కొనే హోటల్ కుటుంబం కంటే కిలోకు తక్కువ చెల్లిస్తుంది.',
+    'feat.3': 'కోత తేదీలు', 'feat.3t': 'ప్రతి ఉత్పత్తి ఎప్పుడు కోశారో, ఎప్పుడు దొరుకుతుందో చూపిస్తుంది: ఈ రోజు, రేపు, లేదా ముందే బుక్ చేసుకునే రాబోయే పంట.',
+
+    'cats.eyebrow': 'మార్కెట్‌లో ఏముంది', 'cats.title': 'తెలంగాణ పొలాల్లో పండే ప్రతిదీ.',
+    'cat.vegetables': 'కూరగాయలు', 'cat.leafy': 'ఆకుకూరలు', 'cat.fruits': 'పండ్లు', 'cat.paddy': 'వరి ధాన్యం', 'cat.rice': 'బియ్యం', 'cat.grains': 'ధాన్యాలు',
+    'cat.pulses': 'పప్పు దినుసులు', 'cat.spices': 'మసాలా దినుసులు', 'cat.oilseeds': 'నూనె గింజలు', 'cat.dairy': 'పాలు, గుడ్లు', 'cat.flowers': 'పూలు', 'cat.more': 'ఇంకా ఎన్నో',
+
+    'ex.eyebrow': 'వ్యర్థాల మార్పిడి', 'ex.title': 'పొలంలో ఏదీ వృథా కాదు.',
+    'ex.text': 'మీ దగ్గర ఉన్న సేంద్రియ వ్యర్థాలను పోస్ట్ చేయండి: ఆవు పేడ, గడ్డి, పొట్టు, చెడిపోయిన కూరగాయలు, వంటింటి వ్యర్థాలు లేదా కంపోస్ట్. తమ పొలానికో, కంపోస్ట్ గుంతకో అవసరమైన పొరుగువారు అభ్యర్థన పంపుతారు; ఎవరు తీసుకెళ్ళాలో మీరే ఎంచుకుంటారు.',
+    'ex.dung': 'ఆవు పేడ', 'ex.residue': 'పంట అవశేషాలు', 'ex.veg': 'కూరగాయల వ్యర్థాలు', 'ex.compost': 'కంపోస్ట్',
+    'ex.dungAlt': 'పచ్చిక బయలులో మేస్తున్న ఆవు', 'ex.residueAlt': 'గడ్డి కట్టలు పేరుస్తున్న రైతులు', 'ex.vegAlt': 'మట్టిపై పడి ఉన్న కూరగాయలు', 'ex.compostAlt': 'కంపోస్ట్ కుప్పపై చేతులు',
+    'ex.r1': 'ఉచితం లేదా ధరతో', 'ex.r1t': 'ఉచితంగా ఇవ్వండి, లేదా మొత్తం సరుకుకు ఒకే ధర పెట్టండి.',
+    'ex.r2': 'మీకు నచ్చిన కొలత', 'ex.r2t': 'కిలోలు, బస్తాలు, టన్నులు లేదా ట్రాక్టర్ లోడ్లలో.',
+    'ex.r3': 'ఎవరు తీసుకెళ్ళాలో మీ ఎంపిక', 'ex.r3t': 'ఒక అభ్యర్థనను అంగీకరించండి; మిగతా వారికి అది అయిపోయిందని తెలుస్తుంది.',
+    'ex.r4': 'సేంద్రియం మాత్రమే', 'ex.r4t': 'ప్లాస్టిక్, గాజు, లోహం, వైద్య లేదా రసాయన వ్యర్థాలు ఎప్పుడూ వద్దు.',
+
+    'lang.eyebrow': 'మీ భాషలో', 'lang.title': 'యాప్ మొత్తం తెలుగులో, ఇంగ్లీషులో.',
+    'lang.text': 'చాలా మంది రైతులు తెలుగులో చదవడానికే ఇష్టపడతారు. అందుకే యాప్‌లోని ప్రతి స్క్రీన్, మొదటి స్క్రీన్ నుండి ఆర్డర్ సమాచారం వరకు, రెండు భాషల్లోనూ ఉంది. లాగిన్ కాకముందే ఒక్క ట్యాప్‌తో మార్చుకోండి. ఈ పేజీ కూడా అలాగే: పైన ఉన్న బటన్‌తో భాష మార్చుకోండి.',
+    'lang.demoLabel': 'యాప్ తెలుగులో ఇలా కనిపిస్తుంది',
+    'lang.demoTitle': 'మీ పంట, మీ ధర.', 'lang.demoAvail': 'ఈ రోజు దొరుకుతుంది', 'lang.demoStatus': 'తీసుకెళ్ళడానికి సిద్ధం', 'lang.demoPrebook': 'ముందే బుక్ చేయి', 'lang.demoCart': 'కార్ట్‌లో వేయి',
+    'lang.demoNote': 'ఈ పదాలు ManaSantha యాప్ నుండి తీసుకున్నవి.',
+
+    'trust.eyebrow': 'నమ్మకం', 'trust.title': 'మీరు ఎవరితో వ్యాపారం చేస్తున్నారో తెలుసుకోవడమే మా పునాది.',
+    'trust.1': 'ధృవీకరించిన రైతులు', 'trust.1t': 'ప్రతి అమ్మకందారుని నమోదును ఉత్పత్తులు కనిపించే ముందే మా టీమ్ పరిశీలిస్తుంది. ప్రతి ఉత్పత్తిపై రైతు పేరు, ఊరు కనిపిస్తాయి.',
+    'trust.2': 'యాప్ డబ్బు ఉంచుకోదు', 'trust.2t': 'పికప్ లేదా డెలివరీ సమయంలో నగదుగా, లేదా UPI తో మీరు నేరుగా రైతుకే చెల్లిస్తారు. ManaSantha యాప్‌లో ఎప్పుడూ డబ్బు తీసుకోదు.',
+    'trust.3': 'ప్రతి ఆర్డర్ తర్వాత రేటింగ్', 'trust.3t': 'ఆర్డర్ పూర్తయ్యాక కొనుగోలుదారులు రైతుకు రేటింగ్ ఇస్తారు. దాంతో మంచి రైతులను సులభంగా కనుగొని మళ్ళీ వారి దగ్గరే కొనవచ్చు.',
+
+    'faq.eyebrow': 'ప్రశ్నలు', 'faq.title': 'తెలుసుకోవలసినవి.', 'faq.text': 'ఇక్కడ లేని ప్రశ్న ఉందా? మాకు రాయండి; సాధారణంగా ఒక పని దినంలో జవాబిస్తాం.',
+    'faq.q1': 'ఆర్డర్‌కు డబ్బు ఎలా చెల్లించాలి?', 'faq.a1': 'మీరు రైతుకు నేరుగా చెల్లిస్తారు: సరుకు తీసుకున్నప్పుడు నగదుగా, లేదా రైతు ఆర్డర్ అంగీకరించాక UPI ID ఇస్తే UPI ద్వారా. ManaSantha యాప్‌లో ఎప్పుడూ డబ్బు తీసుకోదు.',
+    'faq.q2': 'అమ్మడం ఎలా మొదలుపెట్టాలి?', 'faq.a2': 'లాగిన్ అయి, ప్రొఫైల్‌కు వెళ్ళి ‘అమ్మకందారుగా చేరండి’ నొక్కండి. మీ పొలం వివరాలు నింపి సమర్పించండి. ఉత్పత్తులు కనిపించే ముందు మా టీమ్ ప్రతి రైతును సాధారణంగా 1 నుండి 2 పని దినాల్లో ధృవీకరిస్తుంది.',
+    'faq.q3': 'ManaSantha కమీషన్ తీసుకుంటుందా?', 'faq.a3': 'ప్రస్తుతం లేదు. కొనుగోలుదారులు సరుకు తీసుకున్నప్పుడు నగదుగా లేదా UPI తో పూర్తి డబ్బు రైతుకే చెల్లిస్తారు.',
+    'faq.q4': 'రాబోయే పంటను ముందే బుక్ చేయడం అంటే ఏమిటి?', 'faq.a4': 'రైతులు కోతకు ముందే పంటను పెడతారు, మీరు దానిని ముందుగానే (తరచుగా బల్క్‌గా) రిజర్వ్ చేసుకోవచ్చు. కోత తేదీ వచ్చినప్పుడు మీరు తీసుకుంటారు.',
+    'faq.q5': 'ఆర్డర్ రద్దు చేయవచ్చా?', 'faq.a5': 'అవును, ఆర్డర్ ‘ఆర్డర్ చేశారు’ లేదా ‘అంగీకరించారు’ స్థితిలో ఉన్నంత వరకు. నా ఆర్డర్లలో తెరిచి ‘ఆర్డర్ రద్దు చేయి’ నొక్కండి. రైతు సిద్ధం చేయడం మొదలుపెట్టాక, రైతును లేదా మా సపోర్ట్ టీమ్‌ను సంప్రదించండి.',
+    'faq.q6': 'ప్రతి ఆర్డర్ ఒక్క రైతుకే ఎందుకు వెళ్తుంది?', 'faq.a6': 'ప్రతి ఆర్డర్‌ను ఒక్క రైతే సిద్ధం చేసి అందిస్తారు. వేరే రైతు దగ్గర కొనాలంటే వేరే ఆర్డర్ చేయండి.',
+    'faq.q7': 'ManaSantha ఎక్కడ దొరుకుతుంది?', 'faq.a7': 'మేము తెలంగాణలోని నిజామాబాద్ జిల్లాతో మొదలుపెడుతున్నాం. రైతులు చేరుతున్న కొద్దీ మరిన్ని జిల్లాలకు విస్తరిస్తాం.',
+
+    'join.eyebrow': 'నిజామాబాద్‌లో ప్రారంభం', 'join.title': 'ManaSantha లో మొదటి రైతులు, కొనుగోలుదారులలో మీరూ ఉండండి.',
+    'join.text': 'యాప్ త్వరలో Android, iPhone లకు వస్తోంది. మీ పేరు, ఊరు, మీరు పండిస్తారా కొంటారా అని మాకు ఈమెయిల్ చేయండి; ప్రారంభం రోజునే మొదలుపెట్టడానికి సాయం చేస్తాం.',
+    'join.copy': 'ఈమెయిల్ కాపీ చేయి', 'join.write': 'మాకు రాయండి',
+    'join.copied': 'ఈమెయిల్ చిరునామా కాపీ అయింది.', 'join.selected': 'చిరునామా ఎంచుకోబడింది. కాపీ చేయడానికి Ctrl+C లేదా ⌘C నొక్కండి.',
+    'join.subject': 'ManaSantha ముందస్తు యాక్సెస్',
+
+    'foot.about': 'తెలంగాణ కోసం పొలం నుండి నేరుగా కొనుగోలుదారుకు చేర్చే మార్కెట్. మన సంత అంటే మనందరి మార్కెట్.',
+    'foot.product': 'యాప్', 'foot.learn': 'తెలుసుకోండి', 'foot.contact': 'సంప్రదించండి', 'foot.early': 'ముందుగా చేరండి', 'foot.place': 'నిజామాబాద్, తెలంగాణ',
+    'foot.tagline': 'మన రైతుల నుండి మన ఇంటికి.', 'foot.photos': 'ఫోటోలు: Pexels, Unsplash (ఉచిత లైసెన్సులు).'
+  };
+
+  var EN = {
+    'meta.title': document.title,
+    'meta.description': (document.querySelector('meta[name="description"]') || {}).content || '',
+    'join.copied': 'Email address copied.', 'join.selected': 'Address selected. Press Ctrl+C or ⌘C to copy.',
+    'join.subject': 'ManaSantha early access'
+  };
+  // Remember the English text already in the page.
+  document.querySelectorAll('[data-i18n]').forEach(function (el) {
+    var k = el.getAttribute('data-i18n');
+    if (!(k in EN)) EN[k] = el.innerHTML;
+  });
+  document.querySelectorAll('[data-i18n-attr]').forEach(function (el) {
+    var spec = el.getAttribute('data-i18n-attr').split(':');
+    if (!(spec[1] in EN)) EN[spec[1]] = el.getAttribute(spec[0]) || '';
+  });
+
+  var current = 'en';
+  var t = function (k) { return (current === 'te' ? TE[k] : EN[k]) || EN[k] || ''; };
+
+  function setLang(lang, save) {
+    current = lang === 'te' ? 'te' : 'en';
+    document.documentElement.lang = current;
+    document.querySelectorAll('[data-i18n]').forEach(function (el) { el.innerHTML = t(el.getAttribute('data-i18n')); });
+    document.querySelectorAll('[data-i18n-attr]').forEach(function (el) {
+      var spec = el.getAttribute('data-i18n-attr').split(':');
+      el.setAttribute(spec[0], t(spec[1]));
+    });
+    document.title = t('meta.title');
+    var desc = document.querySelector('meta[name="description"]');
+    if (desc) desc.setAttribute('content', t('meta.description'));
+    document.getElementById('mail-link').href = 'mailto:manasantha.support@gmail.com?subject=' + encodeURIComponent(t('join.subject'));
+    document.querySelectorAll('[data-set-lang]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-set-lang') === current)); });
+    document.getElementById('copy-status').textContent = '';
+    if (save) { try { localStorage.setItem('ms-lang', current); } catch (e) { /* storage blocked: still switch */ } }
+  }
+
+  document.querySelectorAll('[data-set-lang]').forEach(function (b) {
+    b.addEventListener('click', function () { setLang(b.getAttribute('data-set-lang'), true); });
+  });
+
+  // First visit: a saved choice wins, otherwise follow the browser (a Telugu phone opens in Telugu).
+  var saved = null;
+  try { saved = localStorage.getItem('ms-lang'); } catch (e) { saved = null; }
+  var prefersTe = (navigator.languages || [navigator.language || '']).some(function (l) { return /^te\b/i.test(l); });
+  // A shared link can force a language: index.html#te or index.html#en.
+  var fromLink = /^#(te|en)$/.test(location.hash) ? location.hash.slice(1) : null;
+  var initial = fromLink || saved || (prefersTe ? 'te' : 'en');
+  if (initial !== 'en') setLang(initial, false);
+
+  // Mobile menu
+  var btn = document.getElementById('menu-btn');
+  var menu = document.getElementById('mobile-menu');
+  btn.addEventListener('click', function () {
+    var open = menu.hidden;
+    menu.hidden = !open;
+    btn.setAttribute('aria-expanded', String(open));
+  });
+  menu.addEventListener('click', function (e) {
+    if (e.target.tagName === 'A') { menu.hidden = true; btn.setAttribute('aria-expanded', 'false'); }
+  });
+
+  // Copy email
+  var status = document.getElementById('copy-status');
+  document.getElementById('copy-email').addEventListener('click', function () {
+    var text = document.getElementById('email').textContent;
+    var fallback = function () {
+      var range = document.createRange();
+      range.selectNodeContents(document.getElementById('email'));
+      var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(range);
+      status.textContent = t('join.selected');
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { status.textContent = t('join.copied'); }, fallback);
+    } else { fallback(); }
+  });
+
+  document.getElementById('year').textContent = String(new Date().getFullYear());
+})();
+</script>
+</body>
+</html>

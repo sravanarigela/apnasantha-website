@@ -1,0 +1,8 @@
+#!/bin/sh
+# Never commit directly to master. Work on develop (or a feature branch) and merge into master
+# through a pull request on GitHub.
+branch=$(git symbolic-ref --short HEAD 2>/dev/null)
+if [ "$branch" = "master" ]; then
+  echo "✋ Commits to 'master' are blocked. Switch to develop:  git switch develop" >&2
+  exit 1
+fi
