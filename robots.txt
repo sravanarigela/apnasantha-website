@@ -1,0 +1,8 @@
+# apnasantha.in: the landing page is public; the web app pages on the same domain are private.
+User-agent: *
+Disallow: /login
+Disallow: /register
+Disallow: /verify-otp
+Disallow: /welcome
+Disallow: /buyer/
+Disallow: /farmer/

@@ -18,9 +18,15 @@ assets/exchange/      waste-exchange photos (same as the app)
 python3 -m http.server 8000   # then open http://localhost:8000
 ```
 
+Sign in and Get started link to `/login` and `/register` on the same domain: on apnasantha.in the
+server sends those paths to the web app (see `deploy/caddy/Caddyfile` in the app repo). With
+`http.server` they show 404; to try them locally, serve both together (app repo `docs/WEB.md`).
+
 ## Deploy
 
-Any static host works (GitHub Pages, Netlify, Cloudflare Pages, S3). Upload the folder as is.
+The live site is served by Caddy on the VPS next to the web app, which owns `/login`, `/register`,
+`/verify-otp`, `/welcome`, `/help`, `/legal/*`, `/buyer/*`, `/farmer/*`, `/_expo/*`, `/assets/assets/*` and
+`/assets/node_modules/*`. Don't add website files at those paths.
 
 ## Content notes
 
