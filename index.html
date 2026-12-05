@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>ManaSantha</title>
+<title>ApnaSantha</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="ManaSantha (మన సంత, “our market”) connects farmers directly with households, shops, hotels and retailers. Farmers set their own price; buyers get fresh produce at farm prices. Launching in Nizamabad, Telangana.">
-<meta property="og:title" content="ManaSantha: from our farmers to our homes">
+<meta name="description" content="ApnaSantha (అప్నా సంత, “our market”) connects farmers directly with households, shops, hotels and retailers. Farmers set their own price; buyers get fresh produce at farm prices. Launching in Nizamabad, Telangana.">
+<meta property="og:title" content="ApnaSantha: from our farmers to our homes">
 <meta property="og:description" content="A direct farm-to-buyer marketplace for Telangana. No commission agents. Pay the farmer directly.">
 <meta property="og:image" content="assets/img/paddy-sunrise.jpg">
 <meta name="theme-color" content="#024B16">
@@ -141,6 +141,13 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .nav-links a[aria-current="true"]::after { content: ""; position: absolute; left: 0; right: 0; bottom: -6px; height: 2px; border-radius: 2px; background: var(--saffron); }
 .nav-cta { display: flex; align-items: center; gap: 10px; }
 .nav-cta .btn { padding: 11px 18px; font-size: 0.92rem; }
+/* Sign in / Get started: open the web app at app.apnasantha.in. */
+.nav-cta .nav-signin { padding: 10px 16px; }
+.nav-cta .nav-signin, .nav-cta .nav-start { white-space: nowrap; }
+/* Phones: the header has no room; Sign in is in the hero and both links are in the menu. */
+@media (max-width: 640px) { .nav-cta .nav-start, .nav-cta .nav-signin { display: none; } }
+.hero-signin { margin: 14px 0 0; font-size: 0.95rem; color: var(--ink-soft); }
+.hero-signin a { color: var(--fresh-deep); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 .menu-btn { display: none; background: none; border: 1.5px solid var(--line); border-radius: 12px; width: 44px; height: 44px; color: var(--ink); cursor: pointer; }
 .burger { position: relative; display: block; width: 20px; height: 14px; }
 .burger i { position: absolute; left: 0; right: 0; height: 2px; border-radius: 2px; background: currentColor; transition: top .3s cubic-bezier(.22,1,.36,1), transform .3s cubic-bezier(.22,1,.36,1), opacity .2s ease; }
@@ -713,6 +720,232 @@ html[lang="te"] .lede, html[lang="te"] .section-head p, html[lang="te"] .ex-copy
 html[lang="te"] .gap-copy .pull { line-height: 1.45; }
 html[lang="te"] .hero-badge span { line-height: 1.55; }
 html[lang="te"] .demo-screen .big { font-size: var(--step-1); line-height: 1.5; }
+
+/* ==========================================================================================
+   "Fresh" visual layer (Dec 2026). Light, organic and calm: cream and mint grounds, field green
+   for actions, turmeric gold for highlights, one italic serif word per headline, and "leaf" cards
+   (two big rounded corners, two tight ones) with a fine gold edge. Layout and animations above stay.
+   ========================================================================================== */
+:root {
+  --paper: #FBFAF4;            /* warm cream */
+  --mint: #EEF6EF;             /* soft mint ground */
+  --mint-deep: #DCEDE0;
+  --sheet: #FFFFFF;
+  --ink: #12261B;
+  --ink-soft: #4A5D51;
+  --ink-faint: #7E8F84;
+  --line: #E3EAE1;
+  --fresh: #2F7D55;            /* primary action green */
+  --fresh-deep: #1E5C3C;
+  --fresh-soft: #E2F1E6;
+  --gold: #E2A53A;             /* turmeric gold */
+  --gold-soft: #FBEFD2;
+  --gold-line: #EBC77A;
+  --leaf-radius: 18px;
+  --leaf-radius-sm: 14px;
+  --shadow-soft: 0 1px 2px rgba(18, 38, 27, 0.04), 0 18px 40px -24px rgba(18, 38, 27, 0.28);
+  --shadow-lift: 0 2px 4px rgba(18, 38, 27, 0.05), 0 30px 60px -30px rgba(18, 38, 27, 0.38);
+  --display: var(--sans);
+    --edge: linear-gradient(var(--line), var(--line));
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #0D1611; --mint: #112019; --mint-deep: #17291F; --sheet: #132219; --line: #23362B;
+    --fresh: #5DBB86; --fresh-deep: #3F9A68; --fresh-soft: #173A27; --gold: #F0B95A; --gold-soft: #3A2E14; --gold-line: #8A6A2E;
+    --edge: linear-gradient(var(--line), var(--line));
+    --shadow-soft: 0 18px 40px -24px rgba(0, 0, 0, 0.6); --shadow-lift: 0 30px 60px -30px rgba(0, 0, 0, 0.75);
+  }
+}
+
+body { background: var(--paper); }
+h1, h2, h3 { font-family: var(--display); letter-spacing: -0.02em; }
+h1 { font-weight: 700; }
+h2 { font-weight: 700; }
+
+/* --- Headline accent: one phrase in brand green --- */
+.ac, .hero h1 .accent { font-family: inherit; font-style: normal; font-weight: inherit; color: var(--fresh); background: none; }
+
+/* --- Eyebrows: small caps label with soft lines; centred heads get a line on both sides --- */
+.eyebrow { font-family: var(--body); color: var(--fresh); letter-spacing: 0.22em; font-size: 0.72rem; font-weight: 700; }
+.eyebrow::before { width: 28px; height: 1.5px; background: var(--gold); }
+.section-head.center { text-align: center; margin-inline: auto; justify-items: center; max-width: 760px; }
+.section-head.center .eyebrow::after { content: ""; width: 28px; height: 1.5px; background: var(--gold); border-radius: 2px; }
+.section-head.center p { margin-inline: auto; }
+.section-head h2 { font-size: clamp(2.1rem, 1.5rem + 2.4vw, 3.4rem); line-height: 1.06; }
+
+/* --- Buttons: pills, field green with a soft glow --- */
+.btn { font-family: var(--body); font-weight: 600; padding: 15px 24px; }
+.btn-primary { background: var(--fresh); color: #fff; box-shadow: 0 10px 24px -12px color-mix(in srgb, var(--fresh) 80%, transparent); }
+.btn-primary:hover { background: var(--fresh-deep); }
+.btn-ghost { background: var(--sheet); border-color: color-mix(in srgb, var(--fresh) 25%, var(--line)); color: var(--fresh-deep); }
+.btn-ghost:hover { border-color: var(--fresh); }
+
+/* --- Header: frosted cream --- */
+.site-header { background: color-mix(in srgb, var(--paper) 78%, transparent); border-bottom-color: color-mix(in srgb, var(--line) 70%, transparent); }
+.brand-word .m { color: var(--fresh-deep); }
+.nav-links a[aria-current="true"]::after { background: var(--gold); }
+.lang-toggle { border-radius: 999px; }
+
+/* --- Hero: soft blobs instead of flat white --- */
+.hero { background:
+  radial-gradient(700px 420px at 8% 10%, color-mix(in srgb, var(--fresh) 10%, transparent), transparent 70%),
+  radial-gradient(620px 420px at 92% 18%, color-mix(in srgb, var(--gold) 16%, transparent), transparent 70%),
+  linear-gradient(180deg, var(--paper), var(--mint) 45%, var(--paper)); }
+.hero h1 { font-size: clamp(2.5rem, 1.5rem + 3.3vw, 4.25rem); line-height: 1.04; letter-spacing: -0.035em; }
+.name-meaning .name-big { font-family: var(--display); color: var(--fresh-deep); }
+.hero-note svg { color: var(--fresh); }
+.hero-photo { border-radius: 24px; box-shadow: var(--shadow-lift); }
+.hero-photo img { border-radius: inherit; }
+.hero-badge { border-radius: 18px; }
+.listing { border-radius: var(--leaf-radius-sm); border: 1.5px solid transparent;
+  background: linear-gradient(var(--sheet), var(--sheet)) padding-box, var(--edge) border-box; box-shadow: var(--shadow-lift); }
+.listing .price { font-family: var(--display); }
+.pill-today { background: var(--fresh-soft); color: var(--fresh-deep); }
+.pill-bulk { background: var(--gold-soft); color: #8A5A0B; }
+.order-chip { border-radius: 18px; }
+
+/* --- Leaf cards everywhere --- */
+.chain-row, .side, .opt, .plan-card, .ex-rule, .step {
+  border-radius: var(--leaf-radius); border: 1.5px solid transparent;
+  background: linear-gradient(var(--sheet), var(--sheet)) padding-box, var(--edge) border-box;
+  box-shadow: var(--shadow-soft);
+  transition: transform .35s cubic-bezier(.2,.7,.2,1), box-shadow .35s ease;
+}
+.side:hover, .opt:hover, .ex-rule:hover { transform: translateY(-4px); box-shadow: var(--shadow-lift); }
+.chain-row.ours { background: linear-gradient(color-mix(in srgb, var(--fresh-soft) 55%, var(--sheet)), var(--sheet)) padding-box, var(--edge) border-box; }
+.side-photo { border-radius: 18px 18px 0 0; overflow: hidden; }
+.side-tag { background: color-mix(in srgb, var(--sheet) 90%, transparent); color: var(--fresh-deep); border-radius: 999px; backdrop-filter: blur(6px); }
+.ticks svg, .side.farmer .ticks svg { color: var(--fresh); }
+.who span { background: var(--mint); border-color: transparent; color: var(--fresh-deep); }
+.ex-rule { border-radius: var(--leaf-radius-sm); }
+.ex-rule.no b { color: #B4540B; }
+.opt .ico, .feature .ico { border-radius: 12px; background: var(--fresh-soft); color: var(--fresh-deep); }
+.opt.ask .ico { background: var(--gold-soft); color: #8A5A0B; }
+.mini-steps li::before { background: var(--gold); color: #3A2600; }
+.cal-weeks span { background: var(--mint); border-color: transparent; }
+.farmer-strip { border-radius: 999px; background: var(--gold-soft); border-color: transparent; }
+.new-tag { background: var(--gold); color: #3A2600; }
+
+/* --- Section grounds alternate cream and mint, with a gentle wash --- */
+/* Tinted bands fade in and out of the cream page, so there are no hard edges between sections. */
+#what, .plan-ahead, .exchange { background: var(--paper); border-block: 0; }
+.fresh, #grow, #faq { background:
+  radial-gradient(800px 380px at 50% 45%, color-mix(in srgb, var(--gold) 8%, transparent), transparent 70%),
+  linear-gradient(180deg, var(--paper), var(--mint) 22%, var(--mint) 78%, var(--paper)); }
+.fresh + .section { padding-top: clamp(24px, 3vw, 40px) !important; }
+
+/* --- How it works: light mint band instead of dark green --- */
+.how { background:
+  radial-gradient(700px 400px at 100% 80%, color-mix(in srgb, var(--gold) 14%, transparent), transparent 70%),
+  linear-gradient(180deg, var(--paper), var(--mint) 22%, var(--mint) 78%, var(--paper)); color: var(--ink); }
+.how::before { display: none; }
+.how .eyebrow { color: var(--fresh); }
+.how .section-head p { color: var(--ink-soft); }
+.how-tabs { margin-inline: auto; background: var(--sheet); border: 1px solid var(--line); box-shadow: var(--shadow-soft); }
+.how-thumb { background: var(--fresh); box-shadow: 0 10px 22px -10px color-mix(in srgb, var(--fresh) 80%, transparent); }
+.how-tabs button { color: var(--ink-soft); }
+.how-tabs button[aria-selected="true"] { color: #fff; }
+.step { background: linear-gradient(var(--sheet), var(--sheet)) padding-box, var(--edge) border-box; }
+.step.is-active { background: linear-gradient(color-mix(in srgb, var(--gold-soft) 45%, var(--sheet)), var(--sheet)) padding-box, linear-gradient(135deg, var(--gold), var(--gold-line)) border-box; box-shadow: var(--shadow-lift); }
+.step-ico { background: var(--fresh-soft); color: var(--fresh-deep); border-radius: 12px; }
+.step.is-active .step-ico { background: var(--gold); color: #3A2600; box-shadow: 0 0 0 7px color-mix(in srgb, var(--gold) 22%, transparent); }
+.step.is-done .step-ico { background: var(--fresh); color: #fff; }
+.step-num { color: var(--gold); }
+.step p { color: var(--ink-soft); }
+.step:not(:last-child)::after { background: linear-gradient(90deg, var(--gold) 50%, var(--line) 50%) 100% 0 / 200% 100% no-repeat; }
+.step.is-done::after { background-position: 0 0; }
+
+/* --- Fresh collection rail --- */
+.fresh-rail { position: relative; margin-top: clamp(28px, 4vw, 44px); }
+.fresh-track { list-style: none; margin: 0; padding: 10px 4px 26px; display: grid; grid-auto-flow: column; grid-auto-columns: clamp(220px, 23%, 270px); gap: clamp(14px, 2vw, 24px);
+  overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; overscroll-behavior-x: contain; }
+.fresh-track::-webkit-scrollbar { display: none; }
+.fresh-track:focus-visible { outline-offset: 6px; }
+.fresh-card { scroll-snap-align: start; border-radius: var(--leaf-radius); border: 1.5px solid transparent;
+  background: linear-gradient(var(--sheet), var(--sheet)) padding-box, var(--edge) border-box; box-shadow: var(--shadow-soft);
+  overflow: hidden; transition: transform .35s cubic-bezier(.2,.7,.2,1), box-shadow .35s ease; }
+.fresh-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lift); }
+.fresh-img { margin: 10px 10px 0; aspect-ratio: 5 / 4; border-radius: 12px; overflow: hidden; background: var(--mint); }
+.fresh-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .7s cubic-bezier(.2,.7,.2,1); }
+.fresh-card:hover .fresh-img img { transform: scale(1.06); }
+.fresh-body { padding: 14px 18px 18px; }
+.fresh-body h3 { font-size: 1.15rem; }
+.fresh-body p { margin-top: 3px; font-size: 0.9rem; color: var(--ink-soft); }
+.rail-btn { position: absolute; top: 42%; z-index: 2; width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; cursor: pointer;
+  background: var(--sheet); color: var(--fresh-deep); border: 1px solid var(--line); box-shadow: var(--shadow-soft); transition: transform .2s ease, opacity .2s ease, background .2s ease; }
+.rail-btn:hover { background: var(--fresh); color: #fff; transform: scale(1.06); }
+.rail-btn.prev { left: -22px; }
+.rail-btn.next { right: -22px; }
+.rail-btn[disabled] { opacity: 0; pointer-events: none; }
+@media (max-width: 760px) {
+  .rail-btn { display: none; }
+  .fresh-track { grid-auto-columns: 68%; margin-inline: calc(-1 * var(--gutter, 20px)); padding-inline: var(--gutter, 20px); scroll-padding-inline: var(--gutter, 20px); }
+}
+
+/* --- Grow: calendar card as a leaf --- */
+.plan-bar span { background: linear-gradient(90deg, var(--fresh), var(--gold)); }
+.plan-steps li.done .dot { background: var(--fresh); }
+.plan-steps li.next .dot { border-color: var(--gold); }
+.plan-steps li.next .day { color: #B4540B; }
+.plan-remind { border-radius: 12px; background: var(--mint); }
+
+/* --- Waste exchange photos as leaves --- */
+.ex-tile { border-radius: 18px; box-shadow: var(--shadow-soft); }
+.ex-tile span { border-radius: 999px; }
+
+/* --- FAQ: soft cards --- */
+.faq-list { border-top: 0; gap: 10px; }
+details { border: 1.5px solid transparent; border-radius: 14px; padding-inline: 20px; background: linear-gradient(var(--sheet), var(--sheet)) padding-box, var(--edge) border-box; box-shadow: var(--shadow-soft); }
+details[open] { box-shadow: var(--shadow-lift); }
+summary { padding-block: 18px; }
+
+/* --- Closing: a light leaf panel with the farm photo inside --- */
+.closing { color: var(--ink); background: var(--paper); padding-block: clamp(16px, 3vw, 40px) clamp(40px, 6vw, 80px); }
+.closing::before { display: none; }
+.closing > .wrap { position: relative; border-radius: 24px; overflow: hidden; isolation: isolate;
+  background: var(--sheet);
+  border: 1.5px solid var(--gold-line); box-shadow: var(--shadow-lift); padding-inline: clamp(24px, 5vw, 64px); }
+.closing-bg { position: absolute; inset: 0 0 0 auto; width: 56%; z-index: -2;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 45%); mask-image: linear-gradient(90deg, transparent 0%, #000 45%); }
+.closing-bg img { border-radius: 0; }
+
+.closing-inner { position: relative; max-width: 560px; padding-block: clamp(40px, 6vw, 72px); }
+.closing .eyebrow { color: var(--fresh); }
+.closing h2 { color: var(--ink); }
+.closing p { color: var(--ink-soft); }
+.email { background: var(--mint); border-color: var(--line); color: var(--ink); }
+.copy-btn { background: var(--sheet); color: var(--fresh-deep); border-color: var(--line); }
+.copy-btn:hover { background: var(--mint); }
+.contact-facts { border-top-color: var(--line); color: var(--ink-soft); }
+.contact-facts svg { color: var(--gold); }
+@media (max-width: 860px) {
+  .closing-bg { position: relative; width: 100%; height: 200px; inset: auto; z-index: 0; }
+  .closing > .wrap { padding-inline: 0; display: flex; flex-direction: column-reverse; }
+  .closing-bg { -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent); mask-image: linear-gradient(180deg, #000 55%, transparent); }
+  .closing-inner { padding-inline: 22px; padding-block: 28px 32px; }
+}
+
+/* --- Footer: light --- */
+.site-footer { background: var(--paper); }
+
+/* --- Phones: tighter type and controls so nothing wraps awkwardly --- */
+@media (max-width: 560px) {
+  .section-head h2 { font-size: clamp(1.85rem, 1.2rem + 3.6vw, 2.3rem); }
+  .hero h1 { font-size: clamp(2.3rem, 1.4rem + 5vw, 2.8rem); }
+  .how-tabs button { font-size: 0.86rem; padding: 11px 8px; gap: 6px; white-space: nowrap; }
+  .how-tabs button svg { width: 16px; height: 16px; }
+  .fresh-track { grid-auto-columns: 72%; }
+  .fresh-body { padding: 12px 16px 16px; }
+  .chain-row, .side, .opt, .plan-card, .ex-rule, .step, .fresh-card { border-radius: 16px; }
+  .hero-photo { border-radius: 20px; }
+  .closing > .wrap { border-radius: 20px; }
+  .btn { padding: 14px 20px; }
+}
+
+/* --- Scroll reveal (respects reduced motion via the global rule above) --- */
+.reveal { opacity: 0; transform: translateY(22px); transition: opacity .8s cubic-bezier(.2,.7,.2,1), transform .8s cubic-bezier(.2,.7,.2,1); }
+.reveal.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; } }
 </style>
 </head>
 <body>
@@ -720,9 +953,9 @@ html[lang="te"] .demo-screen .big { font-size: var(--step-1); line-height: 1.5; 
 <header class="site-header">
   <div class="wrap">
     <nav class="nav" aria-label="Main" data-i18n-attr="aria-label:nav.aria">
-      <a class="brand" href="#top" aria-label="ManaSantha home" data-i18n-attr="aria-label:nav.home">
+      <a class="brand" href="#top" aria-label="ApnaSantha home" data-i18n-attr="aria-label:nav.home">
         <img src="assets/img/logo-mark.png" alt="" width="38" height="36">
-        <span class="brand-text"><span class="brand-word"><span class="m">Mana</span><span class="s">Santha</span></span><span class="brand-tag" data-i18n="brand.tag">From our farmers to our homes</span></span>
+        <span class="brand-text"><span class="brand-word"><span class="m">Apna</span><span class="s">Santha</span></span><span class="brand-tag" data-i18n="brand.tag">From our farmers to our homes</span></span>
       </a>
       <ul class="nav-links">
         <li><a href="#what" data-i18n="nav.about">About</a></li>
@@ -733,6 +966,8 @@ html[lang="te"] .demo-screen .big { font-size: var(--step-1); line-height: 1.5; 
         <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
       </ul>
       <div class="nav-cta">
+        <a class="btn btn-ghost nav-signin" href="https://app.apnasantha.in/login" data-app-path="/login"><span data-i18n="nav.signin">Sign in</span></a>
+        <a class="btn btn-primary nav-start" href="https://app.apnasantha.in/register" data-app-path="/register"><span data-i18n="nav.start">Get started</span></a>
         <button type="button" class="lang-toggle" id="lang-toggle" aria-label="తెలుగులో చదవండి (Read in Telugu)" title="తెలుగులో చదవండి (Read in Telugu)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span class="lang-target" lang="te">తెలుగు</span></button>
         <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu" data-i18n-attr="aria-label:nav.menu">
           <span class="burger" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -755,7 +990,8 @@ html[lang="te"] .demo-screen .big { font-size: var(--step-1); line-height: 1.5; 
           <button type="button" data-set-lang="en" aria-pressed="true" lang="en"><span class="full">English</span></button>
           <button type="button" data-set-lang="te" aria-pressed="false" lang="te"><span class="full">తెలుగు</span></button>
         </div>
-        <a class="btn btn-primary" href="#contact" data-i18n="nav.join">Join early access</a>
+        <a class="btn btn-ghost" href="https://app.apnasantha.in/login" data-app-path="/login"><span data-i18n="nav.signin">Sign in</span></a>
+        <a class="btn btn-primary" href="https://app.apnasantha.in/register" data-app-path="/register"><span data-i18n="nav.start">Get started</span></a>
       </div>
     </div>
   </div>
@@ -769,8 +1005,8 @@ html[lang="te"] .demo-screen .big { font-size: var(--step-1); line-height: 1.5; 
     <div class="wrap hero-grid">
       <div class="hero-copy">
         <div class="name-meaning">
-          <span class="name-big" data-i18n="hero.name">ManaSantha</span>
-          <span class="gloss" data-i18n="hero.gloss">Mana Santha means “our market”</span>
+          <span class="name-big" data-i18n="hero.name">ApnaSantha</span>
+          <span class="gloss" data-i18n="hero.gloss">Apna Santha means “our market”</span>
         </div>
         <h1 data-i18n="hero.title"><span class="line">From our farmers</span> <span class="line">to <span class="accent">our homes.</span></span></h1>
         <p class="lede" data-i18n="hero.lede">Farmers sell their harvest at their own price. Homes, shops and hotels buy straight from the farm, with no middlemen.</p>
@@ -781,6 +1017,7 @@ html[lang="te"] .demo-screen .big { font-size: var(--step-1); line-height: 1.5; 
           </a>
           <a class="btn btn-ghost" href="#buyers" data-i18n="hero.ctaBuy">I want to buy</a>
         </div>
+        <p class="hero-signin"><span data-i18n="hero.haveAccount">Already on ApnaSantha?</span> <a href="https://app.apnasantha.in/login" data-app-path="/login"><span data-i18n="nav.signin">Sign in</span></a></p>
         <div class="hero-note">
           <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="hero.note1">Every farmer verified</span></span>
           <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="hero.note2">Pay the farmer in cash or UPI</span></span>
@@ -829,13 +1066,13 @@ html[lang="te"] .demo-screen .big { font-size: var(--step-1); line-height: 1.5; 
   <!-- What it is -->
   <section class="section" id="what">
     <div class="wrap">
-      <div class="section-head">
-        <span class="eyebrow" data-i18n="what.eyebrow">What ManaSantha is</span>
-        <h2 data-i18n="what.title">The village market, on your phone.</h2>
+      <div class="section-head center">
+        <span class="eyebrow" data-i18n="what.eyebrow">What ApnaSantha is</span>
+        <h2 data-i18n="what.title">The village market, <em class="ac">on your phone.</em></h2>
         <p data-i18n="what.text">Like the weekly village santha, but open every day: farmers and buyers meet directly on their phones.</p>
       </div>
       <div class="gap-grid">
-        <div class="chain" aria-label="How produce usually travels compared with ManaSantha" data-i18n-attr="aria-label:what.chainAria">
+        <div class="chain" aria-label="How produce usually travels compared with ApnaSantha" data-i18n-attr="aria-label:what.chainAria">
           <div class="chain-row">
             <h3><span data-i18n="what.usual">The usual way</span> <em data-i18n="what.usualTag">4 hands</em></h3>
             <div class="route long">
@@ -849,7 +1086,7 @@ html[lang="te"] .demo-screen .big { font-size: var(--step-1); line-height: 1.5; 
             <p class="lane-note" data-i18n="what.usualNote">Every stop adds a margin and more time on the road.</p>
           </div>
           <div class="chain-row ours">
-            <h3><span data-i18n="what.ours">With ManaSantha</span> <em data-i18n="what.oursTag">Direct</em></h3>
+            <h3><span data-i18n="what.ours">With ApnaSantha</span> <em data-i18n="what.oursTag">Direct</em></h3>
             <div class="route short">
               <span class="token" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h16l-2 9H6z"/><path d="M8 10l4-6 4 6"/></svg></span>
               <div class="stop end g1"><span class="chip good" data-i18n="what.fullPrice">Full price</span><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-9"/><path d="M12 12C12 8 9 5 4 5c0 4 3 7 8 7z"/><path d="M12 10c0-3 2.5-6 8-6 0 4-3 6-8 6z"/></svg></span><b data-i18n="who.farmer">Farmer</b></div>
@@ -861,33 +1098,74 @@ html[lang="te"] .demo-screen .big { font-size: var(--step-1); line-height: 1.5; 
         </div>
         <div class="gap-copy">
           <p class="pull" data-i18n="what.pull">Farmers keep the full price. Buyers pay farm prices.</p>
-          <p data-i18n="what.p1">Every middleman adds a margin. On ManaSantha the farmer sets the price and talks to the buyer directly.</p>
+          <p data-i18n="what.p1">Every middleman adds a margin. On ApnaSantha the farmer sets the price and talks to the buyer directly.</p>
           <p data-i18n="what.p2">Buyers see who grew their food and when it was picked, then pay the farmer in cash or UPI.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Categories -->
-  <section class="section" style="padding-top: 0;" aria-labelledby="cats-title">
+  <!-- Fresh collection: what farmers sell, as a swipeable row -->
+  <section class="section fresh" aria-labelledby="cats-title">
     <div class="wrap">
-      <div class="section-head">
+      <div class="section-head center">
         <span class="eyebrow" data-i18n="cats.eyebrow">What’s on the market</span>
-        <h2 id="cats-title" data-i18n="cats.title">Everything farmers grow.</h2>
+        <h2 id="cats-title" data-i18n="cats.title">Fresh from <em class="ac">the fields.</em></h2>
+        <p data-i18n="cats.text">Everything local farmers grow, at the price they set.</p>
       </div>
-      <div class="cats">
-        <figure class="cat"><img src="assets/categories/vegetables.jpg" alt="" loading="lazy" width="360" height="360"><figcaption data-i18n="cat.vegetables">Vegetables</figcaption></figure>
-        <figure class="cat"><img src="assets/categories/leafy-vegetables.jpg" alt="" loading="lazy" width="360" height="360"><figcaption data-i18n="cat.leafy">Leafy greens</figcaption></figure>
-        <figure class="cat"><img src="assets/categories/fruits.jpg" alt="" loading="lazy" width="360" height="360"><figcaption data-i18n="cat.fruits">Fruits</figcaption></figure>
-        <figure class="cat"><img src="assets/categories/paddy.jpg" alt="" loading="lazy" width="360" height="360"><figcaption data-i18n="cat.paddy">Paddy</figcaption></figure>
-        <figure class="cat"><img src="assets/categories/rice.jpg" alt="" loading="lazy" width="360" height="360"><figcaption data-i18n="cat.rice">Rice</figcaption></figure>
-        <figure class="cat"><img src="assets/categories/grains.jpg" alt="" loading="lazy" width="360" height="360"><figcaption data-i18n="cat.grains">Grains</figcaption></figure>
-        <figure class="cat"><img src="assets/categories/pulses.jpg" alt="" loading="lazy" width="360" height="360"><figcaption data-i18n="cat.pulses">Pulses</figcaption></figure>
-        <figure class="cat"><img src="assets/categories/spices.jpg" alt="" loading="lazy" width="360" height="360"><figcaption data-i18n="cat.spices">Spices</figcaption></figure>
-        <figure class="cat"><img src="assets/categories/oilseeds.jpg" alt="" loading="lazy" width="360" height="360"><figcaption data-i18n="cat.oilseeds">Oilseeds</figcaption></figure>
-        <figure class="cat"><img src="assets/categories/dairy-eggs.jpg" alt="" loading="lazy" width="360" height="360"><figcaption data-i18n="cat.dairy">Dairy &amp; eggs</figcaption></figure>
-        <figure class="cat"><img src="assets/categories/flowers.jpg" alt="" loading="lazy" width="360" height="360"><figcaption data-i18n="cat.flowers">Flowers</figcaption></figure>
-        <figure class="cat"><img src="assets/categories/other.jpg" alt="" loading="lazy" width="360" height="360"><figcaption data-i18n="cat.more">And more</figcaption></figure>
+      <div class="fresh-rail">
+        <button class="rail-btn prev" type="button" data-rail="-1" aria-label="Previous" data-i18n-attr="aria-label:cats.prev"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+        <ul class="fresh-track" id="fresh-track" tabindex="0" aria-label="Produce categories" data-i18n-attr="aria-label:cats.aria">
+          <li class="fresh-card">
+            <div class="fresh-img"><img src="assets/categories/vegetables.jpg" alt="" loading="lazy" width="360" height="360"></div>
+            <div class="fresh-body"><h3 data-i18n="cat.vegetables">Vegetables</h3><p data-i18n="cat.vegetablesHint">Picked daily</p></div>
+          </li>
+          <li class="fresh-card">
+            <div class="fresh-img"><img src="assets/categories/leafy-vegetables.jpg" alt="" loading="lazy" width="360" height="360"></div>
+            <div class="fresh-body"><h3 data-i18n="cat.leafy">Leafy greens</h3><p data-i18n="cat.leafyHint">Morning harvest</p></div>
+          </li>
+          <li class="fresh-card">
+            <div class="fresh-img"><img src="assets/categories/fruits.jpg" alt="" loading="lazy" width="360" height="360"></div>
+            <div class="fresh-body"><h3 data-i18n="cat.fruits">Fruits</h3><p data-i18n="cat.fruitsHint">In season</p></div>
+          </li>
+          <li class="fresh-card">
+            <div class="fresh-img"><img src="assets/categories/paddy.jpg" alt="" loading="lazy" width="360" height="360"></div>
+            <div class="fresh-body"><h3 data-i18n="cat.paddy">Paddy</h3><p data-i18n="cat.paddyHint">Straight from the field</p></div>
+          </li>
+          <li class="fresh-card">
+            <div class="fresh-img"><img src="assets/categories/rice.jpg" alt="" loading="lazy" width="360" height="360"></div>
+            <div class="fresh-body"><h3 data-i18n="cat.rice">Rice</h3><p data-i18n="cat.riceHint">Milled locally</p></div>
+          </li>
+          <li class="fresh-card">
+            <div class="fresh-img"><img src="assets/categories/grains.jpg" alt="" loading="lazy" width="360" height="360"></div>
+            <div class="fresh-body"><h3 data-i18n="cat.grains">Grains</h3><p data-i18n="cat.grainsHint">Maize, jowar and more</p></div>
+          </li>
+          <li class="fresh-card">
+            <div class="fresh-img"><img src="assets/categories/pulses.jpg" alt="" loading="lazy" width="360" height="360"></div>
+            <div class="fresh-body"><h3 data-i18n="cat.pulses">Pulses</h3><p data-i18n="cat.pulsesHint">Red gram, green gram</p></div>
+          </li>
+          <li class="fresh-card">
+            <div class="fresh-img"><img src="assets/categories/spices.jpg" alt="" loading="lazy" width="360" height="360"></div>
+            <div class="fresh-body"><h3 data-i18n="cat.spices">Spices</h3><p data-i18n="cat.spicesHint">Turmeric, chilli</p></div>
+          </li>
+          <li class="fresh-card">
+            <div class="fresh-img"><img src="assets/categories/oilseeds.jpg" alt="" loading="lazy" width="360" height="360"></div>
+            <div class="fresh-body"><h3 data-i18n="cat.oilseeds">Oilseeds</h3><p data-i18n="cat.oilseedsHint">Groundnut, sesame</p></div>
+          </li>
+          <li class="fresh-card">
+            <div class="fresh-img"><img src="assets/categories/dairy-eggs.jpg" alt="" loading="lazy" width="360" height="360"></div>
+            <div class="fresh-body"><h3 data-i18n="cat.dairy">Dairy &amp; eggs</h3><p data-i18n="cat.dairyHint">From village farms</p></div>
+          </li>
+          <li class="fresh-card">
+            <div class="fresh-img"><img src="assets/categories/flowers.jpg" alt="" loading="lazy" width="360" height="360"></div>
+            <div class="fresh-body"><h3 data-i18n="cat.flowers">Flowers</h3><p data-i18n="cat.flowersHint">Marigold and more</p></div>
+          </li>
+          <li class="fresh-card">
+            <div class="fresh-img"><img src="assets/categories/other.jpg" alt="" loading="lazy" width="360" height="360"></div>
+            <div class="fresh-body"><h3 data-i18n="cat.more">And more</h3><p data-i18n="cat.moreHint">Whatever farmers grow</p></div>
+          </li>
+        </ul>
+        <button class="rail-btn next" type="button" data-rail="1" aria-label="Next" data-i18n-attr="aria-label:cats.next"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
       </div>
     </div>
   </section>
@@ -919,7 +1197,7 @@ html[lang="te"] .demo-screen .big { font-size: var(--step-1); line-height: 1.5; 
         </div>
         <div class="side-body">
           <h3 data-i18n="buyers.title">Fresh produce at farm prices.</h3>
-          <div class="who" aria-label="Who buys on ManaSantha" data-i18n-attr="aria-label:buyers.whoAria">
+          <div class="who" aria-label="Who buys on ApnaSantha" data-i18n-attr="aria-label:buyers.whoAria">
             <span data-i18n="buyers.w1">Households</span><span data-i18n="buyers.w2">Vegetable shops</span><span data-i18n="buyers.w3">Hotels</span><span data-i18n="buyers.w4">Messes</span><span data-i18n="buyers.w5">Retailers</span>
           </div>
           <ul class="ticks">
@@ -937,9 +1215,9 @@ html[lang="te"] .demo-screen .big { font-size: var(--step-1); line-height: 1.5; 
   <!-- How it works -->
   <section class="section how" id="how">
     <div class="wrap">
-      <div class="section-head">
+      <div class="section-head center">
         <span class="eyebrow" data-i18n="how.eyebrow">How it works</span>
-        <h2 data-i18n="how.title">Sell or buy in 3 simple steps.</h2>
+        <h2 data-i18n="how.title">Sell or buy in <em class="ac">3 simple steps.</em></h2>
         <p data-i18n="how.text">Sign in with your mobile number and OTP. One account to buy, and to sell once verified.</p>
       </div>
       <div class="how-tabs" role="tablist" aria-label="Choose a journey" data-active="farmer">
@@ -967,9 +1245,9 @@ html[lang="te"] .demo-screen .big { font-size: var(--step-1); line-height: 1.5; 
   <!-- Plan ahead (buyers): pre-book a harvest, or ask farmers to grow a crop -->
   <section class="section plan-ahead" id="plan" aria-labelledby="plan-title">
     <div class="wrap">
-      <div class="section-head">
+      <div class="section-head center">
         <span class="eyebrow" data-i18n="plan.eyebrow">Plan ahead · For buyers</span>
-        <h2 id="plan-title" data-i18n="plan.title">Need a crop later? Book it now.</h2>
+        <h2 id="plan-title" data-i18n="plan.title">Need a crop later? <em class="ac">Book it now.</em></h2>
         <p data-i18n="plan.text">Two simple ways to get fresh produce first, at the farm price.</p>
       </div>
       <div class="opt-grid">
@@ -1001,7 +1279,7 @@ html[lang="te"] .demo-screen .big { font-size: var(--step-1); line-height: 1.5; 
         <div>
           <div class="section-head">
             <span class="eyebrow"><span data-i18n="grow.eyebrow">Grow · For farmers</span> <span class="new-tag" data-i18n="grow.new">New</span></span>
-            <h2 id="grow-title" data-i18n="grow.title">Grow more than paddy.</h2>
+            <h2 id="grow-title" data-i18n="grow.title">Grow more <em class="ac">than paddy.</em></h2>
             <p data-i18n="grow.text">New in the farmer app: learn, ask and plan your next crop.</p>
           </div>
           <div class="feature-list">
@@ -1065,7 +1343,7 @@ html[lang="te"] .demo-screen .big { font-size: var(--step-1); line-height: 1.5; 
       </div>
       <div class="ex-copy">
         <span class="eyebrow" data-i18n="ex.eyebrow">Waste Exchange</span>
-        <h2 data-i18n="ex.title">Nothing from the farm goes to waste.</h2>
+        <h2 data-i18n="ex.title">Nothing from the farm <em class="ac">goes to waste.</em></h2>
         <p data-i18n="ex.text">Post cow dung, straw, spoilt vegetables or compost. A neighbour asks for it, and you choose who collects.</p>
         <div class="ex-rules">
           <div class="ex-rule"><b data-i18n="ex.r1">Free or priced</b><span data-i18n="ex.r1t">Give it away or set a price.</span></div>
@@ -1082,33 +1360,33 @@ html[lang="te"] .demo-screen .big { font-size: var(--step-1); line-height: 1.5; 
     <div class="wrap faq-grid">
       <div class="section-head">
         <span class="eyebrow" data-i18n="faq.eyebrow">Questions</span>
-        <h2 data-i18n="faq.title">Good to know.</h2>
+        <h2 data-i18n="faq.title">Good to <em class="ac">know.</em></h2>
         <p data-i18n="faq.text">Can’t find it? Write to us. We reply within a working day.</p>
       </div>
       <div class="faq-list">
         <details><summary data-i18n="faq.q1">How do I pay for an order?</summary><p data-i18n="faq.a1">Pay the farmer directly, in cash or by UPI. The app never takes your money.</p></details>
         <details><summary data-i18n="faq.q2">How do I start selling?</summary><p data-i18n="faq.a2">In the app, go to Profile → Become a seller. We verify you in 1 to 2 working days.</p></details>
-        <details><summary data-i18n="faq.q3">Does ManaSantha take a commission?</summary><p data-i18n="faq.a3">Not today. Farmers keep the full price.</p></details>
+        <details><summary data-i18n="faq.q3">Does ApnaSantha take a commission?</summary><p data-i18n="faq.a3">Not today. Farmers keep the full price.</p></details>
         <details><summary data-i18n="faq.q5">Can I cancel an order?</summary><p data-i18n="faq.a5">Yes, until the farmer starts preparing it. Open the order and tap Cancel.</p></details>
         <details><summary data-i18n="faq.q9">Is the farming advice in Grow checked?</summary><p data-i18n="faq.a9">Guides use typical figures, for comparison only. Before any spray, ask your local agriculture officer.</p></details>
         <details><summary data-i18n="faq.q10">Who do I contact about an order?</summary><p data-i18n="faq.a10">Open the order and tap Need help. It emails us with your order number.</p></details>
-        <details><summary data-i18n="faq.q7">Where is ManaSantha available?</summary><p data-i18n="faq.a7">We’re starting in Nizamabad district, Telangana, and growing as farmers join.</p></details>
+        <details><summary data-i18n="faq.q7">Where is ApnaSantha available?</summary><p data-i18n="faq.a7">We’re starting in Nizamabad district, Telangana, and growing as farmers join.</p></details>
       </div>
     </div>
   </section>
 
   <!-- Closing CTA -->
   <section class="closing" id="contact" aria-labelledby="join-title">
-    <div class="closing-bg"><img src="assets/img/farm.jpg" alt="" loading="lazy" width="1000" height="563"></div>
     <div class="wrap">
+      <div class="closing-bg"><img src="assets/img/farm.jpg" alt="" loading="lazy" width="1000" height="563"></div>
       <div class="closing-inner">
         <span class="eyebrow" data-i18n="join.eyebrow">Contact us · Launching in Nizamabad</span>
-        <h2 id="join-title" data-i18n="join.title">Be among the first farmers and buyers on ManaSantha.</h2>
+        <h2 id="join-title" data-i18n="join.title">Be among the <em class="ac">first</em> farmers and buyers on ApnaSantha.</h2>
         <p data-i18n="join.text">Coming to Android and iPhone. For early access, questions or help, email us.</p>
         <div class="contact-box">
-          <span class="email" id="email">manasantha.support@gmail.com</span>
+          <span class="email" id="email">apnasantha.support@gmail.com</span>
           <button class="btn copy-btn" type="button" id="copy-email" data-i18n="join.copy">Copy email</button>
-          <a class="btn btn-primary" id="mail-link" href="mailto:manasantha.support@gmail.com?subject=ManaSantha%20early%20access" data-i18n="join.write">Write to us</a>
+          <a class="btn btn-primary" id="mail-link" href="mailto:apnasantha.support@gmail.com?subject=ApnaSantha%20early%20access" data-i18n="join.write">Write to us</a>
         </div>
         <p class="copy-status" id="copy-status" role="status"></p>
         <ul class="contact-facts">
@@ -1133,12 +1411,12 @@ html[lang="te"] .demo-screen .big { font-size: var(--step-1); line-height: 1.5; 
       </div>
     </div>
     <dl class="foot-info">
-      <div><dt><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span data-i18n="foot.kEmail">Write to us</span></dt><dd><a class="foot-mail" href="mailto:manasantha.support@gmail.com">manasantha.support@<wbr>gmail.com</a></dd></div>
+      <div><dt><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span data-i18n="foot.kEmail">Write to us</span></dt><dd><a class="foot-mail" href="mailto:apnasantha.support@gmail.com">apnasantha.support@<wbr>gmail.com</a></dd></div>
       <div><dt><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span data-i18n="foot.kReply">Response time</span></dt><dd data-i18n="foot.reply">Within one working day</dd></div>
       <div><dt><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg><span data-i18n="foot.kPlace">Based in</span></dt><dd data-i18n="foot.place">Nizamabad, Telangana</dd></div>
     </dl>
     <div class="foot-bottom">
-      <p class="copyright"><span data-i18n="foot.copyLabel">Copyright</span> © <span id="year">2026</span> ManaSantha. <span data-i18n="foot.rights">All rights reserved.</span></p>
+      <p class="copyright"><span data-i18n="foot.copyLabel">Copyright</span> © <span id="year">2026</span> ApnaSantha. <span data-i18n="foot.rights">All rights reserved.</span></p>
       <a class="to-top" href="#top"><span data-i18n="foot.top">Back to top</span> <span aria-hidden="true">↑</span></a>
     </div>
   </div>
@@ -1146,14 +1424,20 @@ html[lang="te"] .demo-screen .big { font-size: var(--step-1); line-height: 1.5; 
 
 <script>
 (function () {
+  /* Sign in / Get started links go to the web app. Opened from localhost, they use the local build. */
+  var local = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+  var appBase = local ? 'http://localhost:8095' : 'https://app.apnasantha.in';
+  document.querySelectorAll('[data-app-path]').forEach(function (a) { a.href = appBase + a.getAttribute('data-app-path'); });
+})();
+(function () {
   /* Telugu text for every [data-i18n] key. English lives in the HTML itself, so the page
      reads correctly without JavaScript and for search engines. */
   var TE = {
-    'meta.title': 'ManaSantha | మన రైతుల నుండి మన ఇంటికి',
-    'meta.description': 'ManaSantha (మన సంత) రైతులను నేరుగా కుటుంబాలు, కూరగాయల షాపులు, హోటళ్ళు, వ్యాపారులతో కలుపుతుంది. రైతే ధర నిర్ణయిస్తారు; కొనుగోలుదారులకు పొలం ధరకే తాజా పంట. నిజామాబాద్, తెలంగాణ నుండి ప్రారంభం.',
-    'nav.aria': 'ప్రధాన మెనూ', 'nav.home': 'ManaSantha హోమ్', 'badge.title': '0% కమీషన్', 'badge.text': 'రైతుకు నేరుగా చెల్లించండి.', 'badge.more': ' యాప్ ఏమీ తీసుకోదు.', 'brand.tag': 'మన రైతుల నుండి మన ఇంటికి', 'nav.menu': 'మెనూ తెరవండి', 'nav.menuClose': 'మెనూ మూసివేయండి',
-    'nav.about': 'మా గురించి', 'nav.farmersS': 'రైతులు', 'nav.buyersS': 'కొనుగోలుదారులు', 'nav.contact': 'సంప్రదించండి', 'nav.join': 'ముందుగా చేరండి',
-    'hero.name': 'మన సంత',
+    'meta.title': 'అప్నా సంత | మన రైతుల నుండి మన ఇంటికి',
+    'meta.description': 'అప్నా సంత రైతులను నేరుగా కుటుంబాలు, కూరగాయల షాపులు, హోటళ్ళు, వ్యాపారులతో కలుపుతుంది. రైతే ధర నిర్ణయిస్తారు; కొనుగోలుదారులకు పొలం ధరకే తాజా పంట. నిజామాబాద్, తెలంగాణ నుండి ప్రారంభం.',
+    'nav.aria': 'ప్రధాన మెనూ', 'nav.home': 'అప్నా సంత హోమ్', 'badge.title': '0% కమీషన్', 'badge.text': 'రైతుకు నేరుగా చెల్లించండి.', 'badge.more': ' యాప్ ఏమీ తీసుకోదు.', 'brand.tag': 'మన రైతుల నుండి మన ఇంటికి', 'nav.menu': 'మెనూ తెరవండి', 'nav.menuClose': 'మెనూ మూసివేయండి',
+    'nav.about': 'మా గురించి', 'nav.farmersS': 'రైతులు', 'nav.buyersS': 'కొనుగోలుదారులు', 'nav.contact': 'సంప్రదించండి', 'nav.join': 'ముందుగా చేరండి', 'nav.signin': 'సైన్ ఇన్', 'nav.start': 'ప్రారంభించండి', 'hero.haveAccount': 'ఇప్పటికే అప్నా సంతలో ఉన్నారా?',
+    'hero.name': 'అప్నా సంత',
     'hero.gloss': 'మనందరి మార్కెట్',
     'hero.title': '<span class="line">మన రైతుల నుండి</span> <span class="line"><span class="accent">మన ఇంటికి.</span></span>',
     'hero.lede': 'రైతులు తమ పంటను తామే నిర్ణయించిన ధరకు అమ్ముతారు. ఇళ్ళు, షాపులు, హోటళ్ళు మధ్యవర్తులు లేకుండా నేరుగా పొలం నుండే కొంటాయి.',
@@ -1167,16 +1451,16 @@ html[lang="te"] .demo-screen .big { font-size: var(--step-1); line-height: 1.5; 
     'listing.farmer': 'రాములు జి.', 'listing.verified': 'ధృవీకరించిన రైతు',
     'chip.aria': 'ఉదాహరణ ఆర్డర్ సమాచారం', 'chip.title': 'ఆర్డర్ #1042 సిద్ధంగా ఉంది', 'chip.text': 'పొలం దగ్గర తీసుకోండి, తీసుకునేటప్పుడు చెల్లించండి',
     'unit.perKg': ' / కిలో', 
-    'what.eyebrow': 'ManaSantha అంటే ఏమిటి',
-    'what.title': 'ఊరి సంత, ఇప్పుడు మీ ఫోన్‌లో.',
+    'what.eyebrow': 'అప్నా సంత అంటే ఏమిటి',
+    'what.title': 'ఊరి సంత, <em class="ac">ఇప్పుడు మీ ఫోన్‌లో.</em>',
     'what.text': 'వారపు ఊరి సంత లాంటిదే, కానీ ప్రతి రోజూ: రైతులు, కొనుగోలుదారులు ఫోన్‌లో నేరుగా కలుస్తారు.',
-    'what.chainAria': 'సాధారణంగా పంట ఎలా చేతులు మారుతుంది, ManaSantha లో ఎలా',
-    'what.usual': 'సాధారణ పద్ధతి', 'what.usualTag': '4 చేతులు', 'what.ours': 'ManaSantha తో', 'what.oursTag': 'నేరుగా',
+    'what.chainAria': 'సాధారణంగా పంట ఎలా చేతులు మారుతుంది, అప్నా సంత లో ఎలా',
+    'what.usual': 'సాధారణ పద్ధతి', 'what.usualTag': '4 చేతులు', 'what.ours': 'అప్నా సంత తో', 'what.oursTag': 'నేరుగా',
     'who.farmer': 'రైతు', 'who.agent': 'కమీషన్ ఏజెంట్', 'who.wholesaler': 'హోల్‌సేల్ వ్యాపారి', 'who.retailer': 'చిల్లర వ్యాపారి', 'who.you': 'మీరు',
     'what.margin': '+ లాభం', 'what.fullPrice': 'పూర్తి ధర', 'what.farmPrice': 'పొలం ధర', 'what.noMiddle': 'మధ్యవర్తులు లేరు',
     'what.usualNote': 'ప్రతి మజిలీలో ఒక లాభం, ఇంకొంత ఆలస్యం కలుస్తాయి.', 'what.oursNote': 'పొలం నుండి నేరుగా మీకే, తాజాగానే.',
     'what.pull': 'రైతుకు పూర్తి ధర. కొనుగోలుదారుకు పొలం ధర.',
-    'what.p1': 'ప్రతి మధ్యవర్తి ఒక లాభం కలుపుతాడు. ManaSantha లో రైతే ధర నిర్ణయించి, కొనుగోలుదారుతో నేరుగా మాట్లాడతారు.',
+    'what.p1': 'ప్రతి మధ్యవర్తి ఒక లాభం కలుపుతాడు. అప్నా సంత లో రైతే ధర నిర్ణయించి, కొనుగోలుదారుతో నేరుగా మాట్లాడతారు.',
     'what.p2': 'మీ ఆహారం ఎవరు పండించారో, ఎప్పుడు కోశారో చూసి, రైతుకు నగదు లేదా UPI తో చెల్లించండి.',
     'farmers.alt': 'నారు ట్రేలో మొక్కలు నాటుతున్న రైతు', 'farmers.tag': 'రైతులకు', 'farmers.title': 'మీ పంట, మీ ధర.',
     'farmers.1': '<b>నిమిషాల్లో పెట్టండి.</b> ఫోటో, ధర, పరిమాణం.',
@@ -1185,14 +1469,14 @@ html[lang="te"] .demo-screen .big { font-size: var(--step-1); line-height: 1.5; 
     'farmers.4': '<b>డబ్బు నేరుగా మీకే.</b> నగదు లేదా UPI, కమీషన్ లేదు.',
     'farmers.5': '<b>తెలివిగా పండించండి.</b> పంట గైడ్‌లు, రైతుల సలహాలు, కొనుగోలుదారుల అభ్యర్థనలు.',
     'buyers.alt': 'తాజా కూరగాయలు, పండ్లతో నిండిన మార్కెట్ దుకాణం', 'buyers.tag': 'కొనుగోలుదారులకు', 'buyers.title': 'పొలం ధరకే తాజా పంట.',
-    'buyers.whoAria': 'ManaSantha లో ఎవరు కొంటారు',
+    'buyers.whoAria': 'అప్నా సంత లో ఎవరు కొంటారు',
     'buyers.w1': 'కుటుంబాలు', 'buyers.w2': 'కూరగాయల షాపులు', 'buyers.w3': 'హోటళ్ళు', 'buyers.w4': 'మెస్‌లు', 'buyers.w5': 'చిల్లర వ్యాపారులు',
     'buyers.1': '<b>దగ్గరలో తాజాగా.</b> ఈ రోజు, రేపు, ఈ కాలంలో.',
     'buyers.2': '<b>ఎక్కువ కొనండి, తక్కువ చెల్లించండి.</b> ఉత్పత్తిపైనే బల్క్ ధరలు.',
     'buyers.3': '<b>ముందే ప్లాన్ చేయండి.</b> కోతను ముందే బుక్ చేయండి లేదా పంట అడగండి.',
     'buyers.4': '<b>పికప్ లేదా డెలివరీ.</b> రైతు ఇచ్చేదాన్ని బట్టి.',
     'buyers.5': '<b>ప్రతి ఆర్డర్ గమనించండి.</b> సిద్ధమైనప్పుడు నోటిఫికేషన్ వస్తుంది.',
-    'how.eyebrow': 'ఎలా పనిచేస్తుంది', 'how.title': '3 సులభమైన అడుగుల్లో అమ్మండి లేదా కొనండి.',
+    'how.eyebrow': 'ఎలా పనిచేస్తుంది', 'how.title': '<em class="ac">3 సులభమైన అడుగుల్లో</em> అమ్మండి లేదా కొనండి.',
     'how.text': 'మొబైల్ నంబర్, OTP తో లాగిన్ అవ్వండి. ఒకే ఖాతాతో కొనవచ్చు, ధృవీకరణ తర్వాత అమ్మవచ్చు.',
     'how.sellTitle': 'మీ పంటను అమ్మడం', 'how.buyTitle': 'పొలం నుండి కొనడం',
     'how.s1': 'మీ పొలాన్ని నమోదు చేయండి', 'how.s1t': 'మీ గ్రామం, పొలం వివరాలు ఇవ్వండి. 1 నుండి 2 పని దినాల్లో ధృవీకరిస్తాం.',
@@ -1202,28 +1486,28 @@ html[lang="te"] .demo-screen .big { font-size: var(--step-1); line-height: 1.5; 
     'how.b2': 'ఆర్డర్ చేయండి', 'how.b2t': 'పరిమాణం, తర్వాత పికప్ లేదా డెలివరీ ఎంచుకోండి.',
     'how.b3': 'తీసుకుని రైతుకు చెల్లించండి', 'how.b3t': 'తీసుకుని, రైతుకు చెల్లించి, రేటింగ్ ఇవ్వండి.',
     'place.nizamabad': 'నిజామాబాద్', 
-    'cats.eyebrow': 'మార్కెట్‌లో ఏముంది', 'cats.title': 'రైతులు పండించే ప్రతిదీ.',
+    'cats.eyebrow': 'మార్కెట్‌లో ఏముంది', 'cats.text': 'స్థానిక రైతులు పండించేవన్నీ, వారు నిర్ణయించిన ధరకే.', 'cats.prev': 'వెనుకకు', 'cats.next': 'ముందుకు', 'cats.aria': 'పంట రకాలు', 'cat.vegetablesHint': 'రోజూ కోసినవి', 'cat.leafyHint': 'ఉదయం కోత', 'cat.fruitsHint': 'సీజన్ పండ్లు', 'cat.paddyHint': 'నేరుగా పొలం నుండి', 'cat.riceHint': 'స్థానికంగా మర పట్టినవి', 'cat.grainsHint': 'మొక్కజొన్న, జొన్న ఇంకా', 'cat.pulsesHint': 'కందులు, పెసలు', 'cat.spicesHint': 'పసుపు, మిర్చి', 'cat.oilseedsHint': 'వేరుశనగ, నువ్వులు', 'cat.dairyHint': 'పల్లె పొలాల నుండి', 'cat.flowersHint': 'బంతి పూలు ఇంకా', 'cat.moreHint': 'రైతులు పండించే ఏదైనా', 'cats.title': 'నేరుగా <em class="ac">పొలాల నుండి.</em>',
     'cat.vegetables': 'కూరగాయలు', 'cat.leafy': 'ఆకుకూరలు', 'cat.fruits': 'పండ్లు', 'cat.paddy': 'వరి ధాన్యం', 'cat.rice': 'బియ్యం', 'cat.grains': 'ధాన్యాలు',
     'cat.pulses': 'పప్పు దినుసులు', 'cat.spices': 'మసాలా దినుసులు', 'cat.oilseeds': 'నూనె గింజలు', 'cat.dairy': 'పాలు, గుడ్లు', 'cat.flowers': 'పూలు', 'cat.more': 'ఇంకా ఎన్నో',
-    'ex.compost': 'కంపోస్ట్', 'ex.compostAlt': 'కంపోస్ట్ కుప్పపై చేతులు', 'ex.dung': 'ఆవు పేడ', 'ex.dungAlt': 'పచ్చిక బయలులో మేస్తున్న ఆవు', 'ex.eyebrow': 'వ్యర్థాల మార్పిడి', 'ex.r1': 'ఉచితం లేదా ధరతో', 'ex.r1t': 'ఉచితంగా ఇవ్వండి లేదా ధర పెట్టండి.', 'ex.r2': 'మీకు నచ్చిన కొలత', 'ex.r2t': 'కిలో, బస్తా, టన్ను లేదా ట్రాక్టర్ లోడ్.', 'ex.r3': 'ఎవరు తీసుకెళ్ళాలో మీ ఎంపిక', 'ex.r3t': 'ఒక అభ్యర్థనను అంగీకరించండి.', 'ex.r4': 'సేంద్రియం మాత్రమే', 'ex.r4t': 'ప్లాస్టిక్, గాజు, లోహం, రసాయనాలు వద్దు.', 'ex.residue': 'పంట అవశేషాలు', 'ex.residueAlt': 'గడ్డి కట్టలు పేరుస్తున్న రైతులు', 'ex.text': 'పేడ, గడ్డి, పాడైన కూరగాయలు లేదా ఎరువు పెట్టండి. అవసరమైన పొరుగువారు అడుగుతారు, ఎవరు తీసుకెళ్ళాలో మీరే ఎంచుకుంటారు.', 'ex.title': 'పొలంలో ఏదీ వృథా కాదు.', 'ex.veg': 'కూరగాయల వ్యర్థాలు', 'ex.vegAlt': 'మట్టిపై పడి ఉన్న కూరగాయలు',
-    'faq.eyebrow': 'ప్రశ్నలు', 'faq.title': 'తెలుసుకోవలసినవి.', 'faq.text': 'ఇక్కడ లేదా? మాకు రాయండి. ఒక పని దినంలో జవాబిస్తాం.',
+    'ex.compost': 'కంపోస్ట్', 'ex.compostAlt': 'కంపోస్ట్ కుప్పపై చేతులు', 'ex.dung': 'ఆవు పేడ', 'ex.dungAlt': 'పచ్చిక బయలులో మేస్తున్న ఆవు', 'ex.eyebrow': 'వ్యర్థాల మార్పిడి', 'ex.r1': 'ఉచితం లేదా ధరతో', 'ex.r1t': 'ఉచితంగా ఇవ్వండి లేదా ధర పెట్టండి.', 'ex.r2': 'మీకు నచ్చిన కొలత', 'ex.r2t': 'కిలో, బస్తా, టన్ను లేదా ట్రాక్టర్ లోడ్.', 'ex.r3': 'ఎవరు తీసుకెళ్ళాలో మీ ఎంపిక', 'ex.r3t': 'ఒక అభ్యర్థనను అంగీకరించండి.', 'ex.r4': 'సేంద్రియం మాత్రమే', 'ex.r4t': 'ప్లాస్టిక్, గాజు, లోహం, రసాయనాలు వద్దు.', 'ex.residue': 'పంట అవశేషాలు', 'ex.residueAlt': 'గడ్డి కట్టలు పేరుస్తున్న రైతులు', 'ex.text': 'పేడ, గడ్డి, పాడైన కూరగాయలు లేదా ఎరువు పెట్టండి. అవసరమైన పొరుగువారు అడుగుతారు, ఎవరు తీసుకెళ్ళాలో మీరే ఎంచుకుంటారు.', 'ex.title': 'పొలంలో ఏదీ <em class="ac">వృథా కాదు.</em>', 'ex.veg': 'కూరగాయల వ్యర్థాలు', 'ex.vegAlt': 'మట్టిపై పడి ఉన్న కూరగాయలు',
+    'faq.eyebrow': 'ప్రశ్నలు', 'faq.title': '<em class="ac">తెలుసుకోవలసినవి.</em>', 'faq.text': 'ఇక్కడ లేదా? మాకు రాయండి. ఒక పని దినంలో జవాబిస్తాం.',
     'faq.q1': 'ఆర్డర్‌కు డబ్బు ఎలా చెల్లించాలి?', 'faq.a1': 'రైతుకు నేరుగా నగదు లేదా UPI తో చెల్లించండి. యాప్ మీ డబ్బు తీసుకోదు.',
     'faq.q2': 'అమ్మడం ఎలా మొదలుపెట్టాలి?', 'faq.a2': 'యాప్‌లో ప్రొఫైల్ → ‘అమ్మకందారుగా చేరండి’ నొక్కండి. 1 నుండి 2 పని దినాల్లో ధృవీకరిస్తాం.',
-    'faq.q3': 'ManaSantha కమీషన్ తీసుకుంటుందా?', 'faq.a3': 'ప్రస్తుతం లేదు. పూర్తి ధర రైతుకే.',
+    'faq.q3': 'అప్నా సంత కమీషన్ తీసుకుంటుందా?', 'faq.a3': 'ప్రస్తుతం లేదు. పూర్తి ధర రైతుకే.',
     'faq.q5': 'ఆర్డర్ రద్దు చేయవచ్చా?', 'faq.a5': 'అవును, రైతు సిద్ధం చేయడం మొదలుపెట్టే వరకు. ఆర్డర్ తెరిచి ‘రద్దు’ నొక్కండి.',
-    'faq.q7': 'ManaSantha ఎక్కడ దొరుకుతుంది?', 'faq.a7': 'నిజామాబాద్ జిల్లా, తెలంగాణ నుండి మొదలుపెడుతున్నాం; రైతులు చేరుతున్న కొద్దీ విస్తరిస్తాం.',
-    'join.eyebrow': 'సంప్రదించండి · నిజామాబాద్‌లో ప్రారంభం', 'join.title': 'ManaSantha లో మొదటి రైతులు, కొనుగోలుదారులలో మీరూ ఉండండి.',
+    'faq.q7': 'అప్నా సంత ఎక్కడ దొరుకుతుంది?', 'faq.a7': 'నిజామాబాద్ జిల్లా, తెలంగాణ నుండి మొదలుపెడుతున్నాం; రైతులు చేరుతున్న కొద్దీ విస్తరిస్తాం.',
+    'join.eyebrow': 'సంప్రదించండి · నిజామాబాద్‌లో ప్రారంభం', 'join.title': 'అప్నా సంత లో <em class="ac">మొదటి</em> రైతులు, కొనుగోలుదారులలో మీరూ ఉండండి.',
     'join.text': 'Android, iPhone లో త్వరలో. ముందుగా చేరడానికి, ప్రశ్నలకు లేదా సహాయానికి మాకు ఈమెయిల్ చేయండి.',
     'contact.reply': 'ఒక పని దినంలో జవాబిస్తాం', 'contact.help': 'ఆర్డర్లు, అమ్మకం, ఖాతా లేదా భాగస్వామ్యం', 
     'join.copy': 'ఈమెయిల్ కాపీ చేయి', 'join.write': 'మాకు రాయండి',
     'join.copied': 'ఈమెయిల్ చిరునామా కాపీ అయింది.', 'join.selected': 'చిరునామా ఎంచుకోబడింది. కాపీ చేయడానికి Ctrl+C లేదా ⌘C నొక్కండి.',
-    'join.subject': 'ManaSantha ముందస్తు యాక్సెస్',
+    'join.subject': 'అప్నా సంత ముందస్తు యాక్సెస్',
     'nav.plan': 'ముందే ప్లాన్', 'nav.growOnly': 'సాగు',
-    'plan.eyebrow': 'ముందే ప్లాన్ చేయండి · కొనుగోలుదారులకు', 'plan.title': 'తర్వాత పంట కావాలా? ఇప్పుడే బుక్ చేయండి.',
+    'plan.eyebrow': 'ముందే ప్లాన్ చేయండి · కొనుగోలుదారులకు', 'plan.title': 'తర్వాత పంట కావాలా? <em class="ac">ఇప్పుడే బుక్ చేయండి.</em>',
     'plan.text': 'పొలం ధరకే, అందరికంటే ముందు తాజా పంట పొందడానికి రెండు సులభ మార్గాలు.',
     'plan.w1': 'ఈ వారం', 'plan.w2': 'వచ్చే వారం', 'plan.w3': 'ఈ నెలలోనే', 'plan.w4': 'తర్వాత',
     'plan.o1': 'కోతను ముందే బుక్ చేయండి', 'plan.o1t': 'రైతులు త్వరలో కోసే పంటను చూసి, మీ వాటా రిజర్వ్ చేసుకోండి.', 'plan.o2': 'మీ కోసం పండించమని అడగండి', 'plan.s1': 'పంట, పరిమాణం, తేదీ చెప్పండి', 'plan.s2': 'రైతులు ధర పంపుతారు', 'plan.s3': 'ఒకటి ఎంచుకుని రైతుకు కాల్ చేయండి', 'plan.free': 'యాప్‌లో ఏమీ చెల్లించనవసరం లేదు.', 'plan.farmerNote': '<b>రైతులు:</b> ఈ అభ్యర్థనలను ‘సాగు’ ట్యాబ్‌లో చూసి మీ ఆఫర్ పంపండి.',
-    'grow.eyebrow': 'సాగు · రైతులకు', 'grow.new': 'కొత్తది', 'grow.title': 'వరి ఒక్కటే కాదు, ఇంకా పండించండి.',
+    'grow.eyebrow': 'సాగు · రైతులకు', 'grow.new': 'కొత్తది', 'grow.title': 'వరి ఒక్కటే కాదు, <em class="ac">ఇంకా పండించండి.</em>',
     'grow.text': 'రైతుల యాప్‌లో కొత్తది: నేర్చుకోండి, అడగండి, మీ తదుపరి పంటను ప్లాన్ చేయండి.',
     'grow.1': 'రైతులను అడగండి', 'grow.1t': 'ఫోటో పెట్టండి, దగ్గరలోని రైతుల నుండి జవాబులు పొందండి.',
     'grow.2': 'పంట గైడ్‌లు', 'grow.2t': 'వరి కంటే ఎక్కువ ఆదాయం ఇవ్వగల పంటలకు సులభ పద్ధతులు.',
@@ -1249,7 +1533,7 @@ html[lang="te"] .demo-screen .big { font-size: var(--step-1); line-height: 1.5; 
     'meta.title': document.title,
     'meta.description': (document.querySelector('meta[name="description"]') || {}).content || '',
     'join.copied': 'Email address copied.', 'join.selected': 'Address selected. Press Ctrl+C or ⌘C to copy.',
-    'join.subject': 'ManaSantha early access', 'nav.menuClose': 'Close menu'
+    'join.subject': 'ApnaSantha early access', 'nav.menuClose': 'Close menu'
   };
   // Remember the English text already in the page.
   document.querySelectorAll('[data-i18n]').forEach(function (el) {
@@ -1275,7 +1559,7 @@ html[lang="te"] .demo-screen .big { font-size: var(--step-1); line-height: 1.5; 
     document.title = t('meta.title');
     var desc = document.querySelector('meta[name="description"]');
     if (desc) desc.setAttribute('content', t('meta.description'));
-    document.getElementById('mail-link').href = 'mailto:manasantha.support@gmail.com?subject=' + encodeURIComponent(t('join.subject'));
+    document.getElementById('mail-link').href = 'mailto:apnasantha.support@gmail.com?subject=' + encodeURIComponent(t('join.subject'));
     document.querySelectorAll('[data-set-lang]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-set-lang') === current)); });
     document.getElementById('copy-status').textContent = '';
     if (save) { try { localStorage.setItem('ms-lang', current); } catch (e) { /* storage blocked: still switch */ } }
@@ -1443,7 +1727,7 @@ html[lang="te"] .demo-screen .big { font-size: var(--step-1); line-height: 1.5; 
   document.getElementById('year').textContent = String(new Date().getFullYear());
 
   // App store links. Leave empty until the app is public; the button then shows as "Coming soon".
-  // Google Play (once released from the internal track): https://play.google.com/store/apps/details?id=in.manasantha.app
+  // Google Play (once released from the internal track): https://play.google.com/store/apps/details?id=in.apnasantha.app
   // App Store (once live): https://apps.apple.com/app/id<your App Store ID>
   var STORE_LINKS = { android: '', ios: '' };
   var anyLive = false;
@@ -1454,6 +1738,35 @@ html[lang="te"] .demo-screen .big { font-size: var(--step-1); line-height: 1.5; 
   });
   var soonTag = document.getElementById('store-soon');
   if (soonTag && anyLive) soonTag.hidden = true;
+})();
+</script>
+<script>
+/* Fresh collection arrows, and a gentle reveal as sections scroll into view. */
+(function () {
+  var track = document.getElementById('fresh-track');
+  if (track) {
+    var btns = document.querySelectorAll('.rail-btn');
+    var step = function () { var c = track.querySelector('.fresh-card'); return c ? c.getBoundingClientRect().width + 20 : 280; };
+    var sync = function () {
+      var max = track.scrollWidth - track.clientWidth;
+      btns.forEach(function (b) { b.disabled = b.dataset.rail === '-1' ? track.scrollLeft <= 8 : track.scrollLeft >= max - 6; });
+    };
+    btns.forEach(function (b) { b.addEventListener('click', function () { track.scrollBy({ left: Number(b.dataset.rail) * step() * 2, behavior: 'smooth' }); }); });
+    track.addEventListener('scroll', function () { window.requestAnimationFrame(sync); }, { passive: true });
+    window.addEventListener('resize', sync);
+    sync();
+  }
+  if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var targets = document.querySelectorAll('.section-head, .fresh-card, .side, .opt, .feature, .plan-card, .ex-tile, .ex-rule, details, .chain-row, .gap-copy, .closing-inner');
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+  targets.forEach(function (el, i) {
+    if (el.getBoundingClientRect().top < window.innerHeight) return; // already visible: no flash
+    el.classList.add('reveal');
+    el.style.transitionDelay = (i % 4) * 70 + 'ms';
+    io.observe(el);
+  });
 })();
 </script>
 </body>

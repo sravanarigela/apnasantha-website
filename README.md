@@ -1,7 +1,7 @@
-# ManaSantha website
+# ApnaSantha website
 
-The public landing page for ManaSantha (మన సంత, "our market"): a direct farm-to-buyer marketplace for Telangana.
-The app itself lives in the separate `manasantha` repository.
+The public landing page for ApnaSantha (అప్నా సంత, "our market"): a direct farm-to-buyer marketplace for Telangana.
+The app itself lives in the separate `apnasantha` repository.
 
 A single static page with no build step:
 
@@ -25,8 +25,8 @@ Any static host works (GitHub Pages, Netlify, Cloudflare Pages, S3). Upload the 
 ## Content notes
 
 - The listing card in the hero is an **example** listing. Real prices are set by farmers in the app.
-- Contact email: `manasantha.support@gmail.com` (the same address as the app's `supportEmail`). It appears in the Contact section, the footer and the script that builds the mailto link; change all three together.
-- **App store buttons** (footer): set the links in `STORE_LINKS` near the end of the script in `index.html`. While a link is empty its button shows as "Coming soon". Google Play: `https://play.google.com/store/apps/details?id=in.manasantha.app` once the app is released from the internal track. App Store: `https://apps.apple.com/app/id<App Store ID>` once the app is live.
+- Contact email: `apnasantha.support@gmail.com` (the same address as the app's `supportEmail`). It appears in the Contact section, the footer and the script that builds the mailto link; change all three together.
+- **App store buttons** (footer): set the links in `STORE_LINKS` near the end of the script in `index.html`. While a link is empty its button shows as "Coming soon". Google Play: `https://play.google.com/store/apps/details?id=in.apnasantha.app` once the app is released from the internal track. App Store: `https://apps.apple.com/app/id<App Store ID>` once the app is live.
 - Facts on the page come from the app: verification (1 to 2 working days), no commission today, payment directly to the farmer (cash or UPI), English and Telugu, Nizamabad as the first district. Update the page if any of these change.
 - **Plan ahead** (buyers) and **Grow** (farmers) describe the app's harvest calendar, crop requests and Grow tab (community Q&A, crop guides, compare with paddy, demand near you, crop calendar with 7 am reminders). The okra crop calendar card is an **example** that follows the app's real okra schedule (`src/modules/grow/data/crops.ts` in the app). Update the page if those steps or numbers change in the app.
 - Photos are from Pexels and Unsplash under their free licenses (see `CREDITS` in the app's `assets/` folders).
